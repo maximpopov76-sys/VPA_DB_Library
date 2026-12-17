@@ -6,6 +6,7 @@
   // ---------------------------------------------------------------------
 
   const state = {
+    lang: (window.VPAI18N && window.VPAI18N.lang) || "ru",
     summaryDoc: null,
     raceNames: {},
     summary: {},
@@ -27,30 +28,50 @@
     view: "bases",
     viewerReturnFocus: null,
     viewerCache: new Map(),
+    viewer: {
+      path: null,
+      titleFactory: null,
+      bodyState: { kind: "empty" },
+    },
     import: {
       pollTimer: null,
       lastState: null,
       reportShownKey: null,
       modalOpen: false,
+      bannerReport: null,
+      modalReport: null,
     },
   };
 
-  const collator = new Intl.Collator("ru", { sensitivity: "base" });
-  const numberFmt = new Intl.NumberFormat("ru-RU");
+  const I18N = window.VPAI18N;
+  const t = (key, params) => I18N.t(key, params);
 
-  const STATUS = {
-    known: { label: "Игроки известны", cls: "status-known" },
-    partial: { label: "Частично", cls: "status-partial" },
-    race_only: { label: "Только расы", cls: "status-race" },
-    empty: { label: "Нет игроков", cls: "status-empty" },
+  let collator = new Intl.Collator(I18N.locale(), { sensitivity: "base" });
+  let numberFmt = new Intl.NumberFormat(I18N.locale());
+  let sizeFmt1 = new Intl.NumberFormat(I18N.locale(), { maximumFractionDigits: 1 });
+  let sizeFmt2 = new Intl.NumberFormat(I18N.locale(), { maximumFractionDigits: 2 });
+
+  function refreshFormatters() {
+    collator = new Intl.Collator(I18N.locale(), { sensitivity: "base" });
+    numberFmt = new Intl.NumberFormat(I18N.locale());
+    sizeFmt1 = new Intl.NumberFormat(I18N.locale(), { maximumFractionDigits: 1 });
+    sizeFmt2 = new Intl.NumberFormat(I18N.locale(), { maximumFractionDigits: 2 });
+  }
+
+  const STATUS_CLASS = {
+    known: "status-known",
+    partial: "status-partial",
+    race_only: "status-race",
+    empty: "status-empty",
   };
 
-  const ROLE_RU = {
-    player: "игрок",
-    opponent: "соперник",
-    mentioned_player: "упомянут",
-    owner: "владелец",
-  };
+  function statusInfo(status) {
+    const key = "status." + status;
+    return {
+      label: I18N.has(key) ? t(key) : (status || "?"),
+      cls: STATUS_CLASS[status] || "status-empty",
+    };
+  }
 
   // ---------------------------------------------------------------------
   // Tiny DOM helpers (text is always inserted as text nodes → no XSS)
@@ -115,44 +136,55 @@
 
   function fmtSize(bytes) {
     if (!Number.isFinite(bytes)) return "—";
-    if (bytes < 1024) return bytes + " Б";
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1).replace(".", ",") + " КБ";
-    return (bytes / 1024 / 1024).toFixed(2).replace(".", ",") + " МБ";
+    if (bytes < 1024) return fmtNumber(bytes) + " " + t("unit.bytes");
+    if (bytes < 1024 * 1024) return sizeFmt1.format(bytes / 1024) + " " + t("unit.kb");
+    return sizeFmt2.format(bytes / 1024 / 1024) + " " + t("unit.mb");
+  }
+
+  function raceEntry(code) {
+    return state.raceNames[String(code)] || null;
   }
 
   function raceRu(code) {
-    const entry = state.raceNames[String(code)];
-    return entry ? entry.ru : "Раса " + code;
+    const entry = raceEntry(code);
+    return entry ? entry.ru : "";
   }
 
   function raceEn(code) {
-    const entry = state.raceNames[String(code)];
+    const entry = raceEntry(code);
     return entry ? entry.en : "";
   }
 
+  function raceName(code) {
+    return I18N.raceNameFor(state.lang, code, state.raceNames);
+  }
+
   function raceTitle(code) {
-    const ru = raceRu(code);
+    const primary = raceName(code);
     const en = raceEn(code);
-    return en && en !== ru ? `${ru} (${en})` : ru;
+    if (state.lang === "ru" && en && en !== primary) return `${primary} (${en})`;
+    return primary;
   }
 
   function playerName(player) {
-    return player.name || player.rlist_name || "Без имени";
+    return player.name || player.rlist_name || t("common.unnamed");
   }
 
   function statusBadge(status) {
-    const info = STATUS[status] || { label: status || "?", cls: "status-empty" };
+    const info = statusInfo(status);
     return badge(info.label, info.cls);
   }
 
   function confidenceBadge(confidence) {
     if (!confidence) return muted("—");
-    const map = { high: "высокая", medium: "средняя", low: "низкая" };
-    return badge(map[confidence] || confidence, "conf-" + confidence);
+    const key = "confidence." + confidence;
+    const label = I18N.has(key) ? t(key) : confidence;
+    return badge(label, "conf-" + confidence);
   }
 
-  function roleRu(role) {
-    return ROLE_RU[role] || role;
+  function roleLabel(role) {
+    const key = "role." + role;
+    return I18N.has(key) ? t(key) : role;
   }
 
   function joinList(values, sep = ", ") {
@@ -184,7 +216,7 @@
     ];
     for (const value of Object.values(base.notes || {})) parts.push(value);
     for (const code of base.race_codes || []) {
-      parts.push(raceRu(code), raceEn(code), code);
+      parts.push(raceRu(code), raceEn(code), I18N.raceNameFor("es", code, state.raceNames), code);
     }
     for (const player of base.players || []) {
       parts.push(player.name, player.rlist_name, player.race, player.race_en);
@@ -192,7 +224,7 @@
       parts.push(...(player.aliases || []));
     }
     for (const raceOnly of base.race_only || []) {
-      parts.push(raceOnly.name, raceRu(raceOnly.race_code));
+      parts.push(raceOnly.name, raceRu(raceOnly.race_code), raceEn(raceOnly.race_code));
     }
     return parts.filter((v) => v !== null && v !== undefined && v !== "").join(" \n ").toLowerCase();
   }
@@ -238,15 +270,22 @@
   function showImportBanner(report) {
     const banner = $("#import-banner");
     if (!banner) return;
+    state.import.bannerReport = report || null;
     clear(banner);
     const found = Array.isArray(report.found) ? report.found : [];
     const title = el("div", { class: "import-banner-title" },
-      "Найдены новые базы: ",
+      t("import.found"),
       found.length ? found.join(", ") : "…",
-      " — добавляю в библиотеку…");
-    const stage = report.stage ? `Стадия: ${report.stage}` : "";
+      t("import.adding"));
+    const stage = report.stage
+      ? t("import.stage", {
+        stage: I18N.has("import.stageNames." + report.stage)
+          ? t("import.stageNames." + report.stage)
+          : report.stage,
+      })
+      : "";
     const meta = el("div", { class: "import-banner-meta" },
-      stage || "Это может занять немного времени. Каталог уже доступен.");
+      stage || t("import.waiting"));
     banner.classList.toggle("is-error", report.state === "error");
     banner.append(title, meta);
     banner.hidden = false;
@@ -255,6 +294,7 @@
   function hideImportBanner() {
     const banner = $("#import-banner");
     if (!banner) return;
+    state.import.bannerReport = null;
     banner.hidden = true;
     banner.classList.remove("is-error");
     clear(banner);
@@ -266,22 +306,22 @@
     modal.hidden = true;
     state.import.modalOpen = false;
   }
-
-  function openImportModal(report) {
+  function openImportModal(report, focus = true) {
     const modal = $("#import-modal");
     const body = $("#import-modal-body");
     const sub = $("#import-modal-sub");
     const title = $("#import-modal-title");
     if (!modal || !body || !sub || !title) return;
+    state.import.modalReport = report || null;
     clear(body);
     const added = Array.isArray(report.added) ? report.added : [];
     const skipped = Array.isArray(report.skipped) ? report.skipped : [];
     const errors = Array.isArray(report.errors) ? report.errors : [];
     const hasProblems = errors.length > 0;
-    title.textContent = hasProblems ? "Импорт новых баз: ошибки" : "Импорт новых баз завершён";
+    title.textContent = hasProblems ? t("import.titleErrors") : t("import.titleDone");
     const parts = [];
-    if (report.started_at) parts.push("начало: " + String(report.started_at).replace("T", " "));
-    if (report.finished_at) parts.push("конец: " + String(report.finished_at).replace("T", " "));
+    if (report.started_at) parts.push(t("import.started", { time: String(report.started_at).replace("T", " ") }));
+    if (report.finished_at) parts.push(t("import.finished", { time: String(report.finished_at).replace("T", " ") }));
     sub.textContent = parts.join(" · ");
     sub.classList.toggle("error", hasProblems && added.length === 0);
 
@@ -289,7 +329,7 @@
       const sec = el("section", { class: "import-modal-section" });
       sec.append(el("h3", null, titleText + " ", el("span", { class: "import-pill " + cls }, String(count))));
       if (!items.length) {
-        sec.append(el("p", { class: "muted small" }, "Нет."));
+        sec.append(el("p", { class: "muted small" }, t("import.none")));
       } else {
         const ul = el("ul", { class: "import-modal-list" });
         for (const item of items) ul.append(el("li", null, renderItem(item)));
@@ -298,37 +338,41 @@
       body.append(sec);
     }
 
-    section("Добавлено", added.length, "ok", added, (item) => {
+    section(t("import.added"), added.length, "ok", added, (item) => {
       const bits = [];
       if (item.archive) bits.push(item.archive);
-      if (item.source_file) bits.push("из " + item.source_file);
-      if (item.players_count !== undefined && item.players_count !== null) bits.push("игроков: " + item.players_count);
-      if (item.reports_count !== undefined && item.reports_count !== null) bits.push("отчётов: " + item.reports_count);
+      if (item.source_file) bits.push(t("import.sourceFrom", { file: item.source_file }));
+      if (item.players_count !== undefined && item.players_count !== null) {
+        bits.push(t("import.playersCount", { n: fmtNumber(item.players_count) }));
+      }
+      if (item.reports_count !== undefined && item.reports_count !== null) {
+        bits.push(t("import.reportsCount", { n: fmtNumber(item.reports_count) }));
+      }
       return el("span", null,
         el("strong", null, item.title || item.id || item.stem || item.archive || "?"),
         bits.length ? el("span", { class: "import-kv" }, " — " + bits.join(" · ")) : null);
     });
 
-    section("Пропущено", skipped.length, "warn", skipped, (item) => {
+    section(t("import.skipped"), skipped.length, "warn", skipped, (item) => {
       return el("span", null,
         el("strong", null, item.file || item.archive || "?"),
         item.reason ? el("span", { class: "muted" }, " — " + item.reason) : null);
     });
 
-    section("Ошибки", errors.length, "err", errors, (item) => {
+    section(t("import.errors"), errors.length, "err", errors, (item) => {
       return el("span", null,
         el("strong", null, item.file || "?"),
         item.error ? el("span", { class: "error" }, " — " + item.error) : null);
     });
 
     if (report.message) {
-      body.append(el("p", { class: "muted small", style: "margin-top:14px;" }, report.message));
+      body.append(el("p", { class: "muted small import-modal-message" }, report.message));
     }
 
     modal.hidden = false;
     state.import.modalOpen = true;
     const closeBtn = $("#import-modal-close");
-    if (closeBtn) closeBtn.focus();
+    if (focus && closeBtn) closeBtn.focus();
   }
 
   function shouldShowImportReport(report) {
@@ -398,7 +442,7 @@
       renderDetail();
       $("#tab-bases-count").textContent = String(state.bases.length);
     } catch (error) {
-      showToast("Не удалось обновить каталог после импорта: " + error.message);
+      showToast(t("import.reloadError", { error: error.message }));
     }
   }
 
@@ -425,7 +469,7 @@
         markImportReportSeen(report);
         openImportModal(report);
       } else if (report.state === "error") {
-        showToast("Импорт: " + (report.message || "ошибка"));
+        showToast(t("import.toastPrefix", { message: report.message || t("import.errorFallback") }));
       }
       return;
     }
@@ -458,7 +502,7 @@
               markImportReportSeen(report);
               openImportModal(report);
             } else if (report.state === "error") {
-              showToast("Импорт: " + (report.message || "ошибка"));
+              showToast(t("import.toastPrefix", { message: report.message || t("import.errorFallback") }));
             }
             // stop polling after terminal state handled
             if (state.import.pollTimer) {
@@ -486,6 +530,11 @@
   }
 
   async function init() {
+    state.lang = I18N.lang;
+    I18N.setLang(state.lang);
+    refreshFormatters();
+    I18N.applyDocument();
+    updateLangButtons();
     bindControls();
     startImportPolling();
     try {
@@ -516,12 +565,12 @@
       renderReports();
       $("#tab-bases-count").textContent = String(state.bases.length);
     } catch (error) {
-      $("#shown-count").textContent = "Не удалось загрузить данные";
-      showToast("Ошибка загрузки: " + error.message);
+      $("#shown-count").textContent = t("init.loadFailed");
+      showToast(t("init.loadError", { error: error.message }));
       $("#base-list").replaceChildren(
         el("div", { class: "empty-state" },
-          el("p", null, "Не удалось загрузить данные: " + error.message),
-          el("p", { class: "muted small" }, "Проверьте, что сервер запущен и data/bases.json доступен."),
+          el("p", null, t("init.loadFailedDetail", { error: error.message })),
+          el("p", { class: "muted small" }, t("init.serverHint")),
         ),
       );
     }
@@ -534,12 +583,12 @@
   function renderStats() {
     const summary = state.summary;
     const items = [
-      ["Баз", summary.bases_total ?? state.bases.length],
-      ["С игроками", summary.bases_with_players],
-      ["Уникальных игроков", summary.unique_players],
-      ["Найдено в R-LIST", summary.matched_distinct_players],
-      ["Не найдено", summary.unmatched_distinct_players],
-      ["Отчётов REPORTS", state.artifacts.length],
+      [t("stats.bases"), summary.bases_total ?? state.bases.length],
+      [t("stats.withPlayers"), summary.bases_with_players],
+      [t("stats.uniquePlayers"), summary.unique_players],
+      [t("stats.matched"), summary.matched_distinct_players],
+      [t("stats.unmatched"), summary.unmatched_distinct_players],
+      [t("stats.reports"), state.artifacts.length],
     ];
     const root = clear($("#stats"));
     for (const [label, value] of items) {
@@ -556,10 +605,12 @@
   function renderGeneratedAt() {
     const parts = [];
     if (state.summaryDoc && state.summaryDoc.generated_at) {
-      parts.push("данные от " + String(state.summaryDoc.generated_at).replace("T", " "));
+      parts.push(t("generatedAt.dataFrom", {
+        date: String(state.summaryDoc.generated_at).replace("T", " "),
+      }));
     }
-    parts.push(`${state.bases.length} баз`);
-    parts.push(`${state.artifacts.length} отчётов REPORTS`);
+    parts.push(t("generatedAt.bases", { n: fmtNumber(state.bases.length) }));
+    parts.push(t("generatedAt.reports", { n: fmtNumber(state.artifacts.length) }));
     $("#generated-at").textContent = parts.join(" · ");
   }
 
@@ -578,14 +629,21 @@
       .sort((a, b) => b - a);
 
     const yearSelect = clear($("#year"));
-    yearSelect.append(el("option", { value: "all" }, "Все годы"));
+    yearSelect.append(el("option", { value: "all" }, t("filters.allYears")));
     for (const year of years) {
       const count = yearCounts[String(year)] ?? state.bases.filter((b) => b.year === year).length;
       const suspect = suspectYears.has(String(year));
       yearSelect.append(
         el("option", { value: String(year) },
-          `${year} · ${count}${suspect ? " · дата под вопросом" : ""}`),
+          t("filters.yearOption", { year, count: fmtNumber(count) }) +
+          (suspect ? " · " + t("filters.dateSuspect") : "")),
       );
+    }
+    if (state.year !== "all" && yearSelect.querySelector(`option[value="${state.year}"]`)) {
+      yearSelect.value = state.year;
+    } else {
+      state.year = "all";
+      yearSelect.value = "all";
     }
 
     const raceCodes = Array.from(
@@ -598,15 +656,21 @@
       .sort((a, b) => a - b);
 
     const raceSelect = clear($("#race"));
-    raceSelect.append(el("option", { value: "all" }, "Все расы"));
+    raceSelect.append(el("option", { value: "all" }, t("filters.allRaces")));
     for (const code of raceCodes) {
       const count = state.bases.filter((base) =>
         (base.race_codes || []).includes(code) ||
         (base.players || []).some((player) => player.race_code === code),
       ).length;
       raceSelect.append(
-        el("option", { value: String(code) }, `${raceTitle(code)} · ${count}`),
+        el("option", { value: String(code) }, `${raceTitle(code)} · ${fmtNumber(count)}`),
       );
+    }
+    if (state.race !== "all" && raceSelect.querySelector(`option[value="${state.race}"]`)) {
+      raceSelect.value = state.race;
+    } else {
+      state.race = "all";
+      raceSelect.value = "all";
     }
 
     const names = new Set();
@@ -668,11 +732,11 @@
         return base.year ?? null;
       case "player": {
         const first = (base.players || [])[0];
-        return first ? playerName(first) : null;
+        return first ? (first.name || first.rlist_name || "") : null;
       }
       case "race": {
         const codes = Array.from(new Set(base.race_codes || [])).sort((a, b) => a - b);
-        return codes.length ? codes.map((code) => String(code).padStart(2, "0") + raceRu(code)).join(", ") : null;
+        return codes.length ? codes.map((code) => String(code).padStart(2, "0") + raceName(code)).join(", ") : null;
       }
       case "rank":
         return bestRank(base);
@@ -726,10 +790,10 @@
       class: "chip " + (player.matched ? "matched" : "unmatched"),
       title: player.matched
         ? `R-LIST: ${joinList([player.rlist_name, player.rlist_address])}`
-        : "Игрок не найден в R-LIST",
+        : t("playerChip.notFound"),
     });
     chip.append(
-      el("span", { class: "chip-race race-" + (player.race_code || 0) }, raceRu(player.race_code)),
+      el("span", { class: "chip-race race-" + (player.race_code || 0) }, raceName(player.race_code)),
       el("span", { class: "chip-name" }, playerName(player)),
     );
     if (player.matched) {
@@ -738,7 +802,7 @@
       if (player.best_rating !== null && player.best_rating !== undefined) bits.push(fmtNumber(player.best_rating));
       chip.append(el("span", { class: "chip-rank" }, bits.join(" · ") || "R-LIST"));
     } else {
-      chip.append(el("span", { class: "chip-badge" }, "нет в R-LIST"));
+      chip.append(el("span", { class: "chip-badge" }, t("common.notInRlist")));
     }
     return chip;
   }
@@ -748,7 +812,7 @@
     const card = el("article", {
       class: "base-card" + (selected ? " is-selected" : ""),
       tabindex: "0",
-      "aria-label": `База ${base.archive || base.id}: ${base.title || ""}`,
+      "aria-label": t("card.aria", { archive: base.archive || base.id, title: base.title || "" }),
       dataset: { id: base.id },
       on: {
         click: (event) => {
@@ -767,7 +831,7 @@
     });
 
     const dateNode = el("span", { class: "date" + (base.date_suspect ? " suspect" : "") },
-      base.date || "дата неизвестна");
+      base.date || t("common.dateUnknown"));
     card.append(
       el("header", { class: "card-head" },
         el("div", { class: "card-title" },
@@ -777,7 +841,7 @@
             " · ", dateNode,
             base.year ? el("span", { class: "muted" }, ` (${base.year})`) : null,
             base.date_suspect
-              ? badge("дата сомнительна", "badge-warn")
+              ? badge(t("common.dateSuspect"), "badge-warn")
               : null,
           ),
         ),
@@ -787,8 +851,11 @@
 
     const meta = el("div", { class: "card-meta" });
     if (base.game) meta.append(el("span", null, base.game));
-    if (base.host) meta.append(el("span", null, "хост: " + base.host));
-    meta.append(el("span", null, `${base.players_count ?? 0} игроков · ${base.matched_count ?? 0} в R-LIST`));
+    if (base.host) meta.append(el("span", null, t("card.host", { host: base.host })));
+    meta.append(el("span", null, t("card.playersMatched", {
+      players: fmtNumber(base.players_count ?? 0),
+      matched: fmtNumber(base.matched_count ?? 0),
+    })));
     card.append(meta);
 
     const players = base.players || [];
@@ -798,10 +865,10 @@
         new Set((base.race_only || []).map((raceOnly) => raceTitle(raceOnly.race_code))),
       );
       if (races.length) {
-        chips.append(el("span", { class: "chip chip-race-only", title: "Указаны только расы, без имён" },
-          "только расы: " + races.join(", ")));
+        chips.append(el("span", { class: "chip chip-race-only", title: t("card.racesOnlyTitle") },
+          t("card.racesOnly", { races: races.join(", ") })));
       } else {
-        chips.append(muted("Игроки не расшифрованы", "small"));
+        chips.append(muted(t("card.noPlayers"), "small"));
       }
       card.append(chips);
       return card;
@@ -830,18 +897,21 @@
     if (!filtered.length) {
       list.append(
         el("div", { class: "empty-state" },
-          el("p", null, "Ничего не найдено."),
+          el("p", null, t("list.empty")),
           el("button", {
             class: "btn ghost", type: "button",
             on: { click: resetFilters },
-          }, "Сбросить фильтры"),
+          }, t("filters.reset")),
         ),
       );
     }
 
     const withPlayers = filtered.filter((base) => base.players_count > 0).length;
-    $("#shown-count").textContent =
-      `Показано ${filtered.length} из ${state.bases.length} баз · ${withPlayers} с игроками`;
+    $("#shown-count").textContent = t("list.shown", {
+      shown: fmtNumber(filtered.length),
+      total: fmtNumber(state.bases.length),
+      players: fmtNumber(withPlayers),
+    });
     renderActiveFilters();
 
     if (state.selectedId && !filtered.some((base) => base.id === state.selectedId)) {
@@ -852,13 +922,15 @@
 
   function renderActiveFilters() {
     const active = [];
-    if (state.q.trim()) active.push(`поиск: «${state.q.trim()}»`);
-    if (state.year !== "all") active.push("год: " + state.year);
-    if (state.race !== "all") active.push("раса: " + raceRu(Number(state.race)));
-    if (state.player.trim()) active.push("игрок: " + state.player.trim());
-    if (state.onlyPlayers) active.push("только с игроками");
-    if (state.onlyMatched) active.push("только найденные в R-LIST");
-    $("#active-filters").textContent = active.length ? "Активные фильтры: " + active.join(" · ") : "";
+    if (state.q.trim()) active.push(t("list.searchChip", { q: state.q.trim() }));
+    if (state.year !== "all") active.push(t("list.yearChip", { year: state.year }));
+    if (state.race !== "all") active.push(t("list.raceChip", { race: raceName(Number(state.race)) }));
+    if (state.player.trim()) active.push(t("list.playerChip", { player: state.player.trim() }));
+    if (state.onlyPlayers) active.push(t("list.onlyPlayersChip"));
+    if (state.onlyMatched) active.push(t("list.onlyMatchedChip"));
+    $("#active-filters").textContent = active.length
+      ? t("list.activeFilters", { list: active.join(" · ") })
+      : "";
   }
 
   function selectBase(id) {
@@ -891,7 +963,7 @@
     const evidence = player.evidence || [];
     if (!evidence.length) return null;
     const details = el("details", { class: "evidence" },
-      el("summary", null, `Доказательства (${evidence.length})`));
+      el("summary", null, t("evidence.summary", { n: evidence.length })));
     const list = el("ul", { class: "evidence-list" });
     for (const item of evidence) {
       const sourceBits = [
@@ -914,15 +986,18 @@
   function playersSection(base) {
     const section = el("section", { class: "detail-section" },
       el("h3", null,
-        "Игроки ",
+        t("players.heading") + " ",
         el("span", { class: "count" },
-          `${base.players_count ?? 0} · в R-LIST ${base.matched_count ?? 0}`),
+          t("players.count", {
+            players: fmtNumber(base.players_count ?? 0),
+            matched: fmtNumber(base.matched_count ?? 0),
+          })),
       ),
     );
 
     const players = base.players || [];
     if (!players.length) {
-      section.append(el("p", { class: "muted" }, "Имена игроков не расшифрованы."));
+      section.append(el("p", { class: "muted" }, t("players.noNames")));
 
       const raceOnly = base.race_only || [];
       if (raceOnly.length) {
@@ -934,7 +1009,7 @@
               badge(raceTitle(item.race_code), "race-badge race-" + (item.race_code || 0)),
               item.name ? el("span", null, " · " + item.name) : null,
               el("span", { class: "muted small" },
-                ` · ${item.origin || "?"} · ${item.reason || ""} · уверенность: ${item.confidence || "?"}`),
+                ` · ${item.origin || "?"} · ${item.reason || ""} · ${t("players.confidenceData", { c: item.confidence || "?" })}`),
               evidence.fragment ? el("div", { class: "fragment" }, evidence.fragment) : null,
             ),
           );
@@ -946,7 +1021,7 @@
       if (unresolved.length) {
         section.append(
           el("p", null,
-            muted("Неразобранные ники: "),
+            muted(t("players.unresolved")),
             unresolved.map((item) => (typeof item === "string" ? item : item.name || JSON.stringify(item))).join(", ")),
         );
       }
@@ -956,11 +1031,11 @@
     const table = el("table", { class: "players-table" },
       el("thead", null,
         el("tr", null,
-          el("th", null, "Раса"),
-          el("th", null, "Игрок"),
-          el("th", null, "R-LIST: место / рейтинг"),
-          el("th", null, "Максимум"),
-          el("th", { class: "th-actions" }, "Действия"),
+          el("th", null, t("table.race")),
+          el("th", null, t("table.player")),
+          el("th", null, t("table.rlist")),
+          el("th", null, t("table.max")),
+          el("th", { class: "th-actions" }, t("table.actions")),
         ),
       ),
     );
@@ -971,10 +1046,12 @@
       row.append(
         el("td", { class: "cell-race" },
           el("span", { class: "race-dot race-" + (player.race_code || 0) }),
-          el("strong", null, player.race || raceRu(player.race_code)),
+          el("strong", null, raceName(player.race_code)),
           el("div", { class: "small muted" },
-            joinList([player.race_en || raceEn(player.race_code),
-              player.race_code !== null && player.race_code !== undefined ? "#" + player.race_code : null], " · ")),
+            joinList([
+              state.lang !== "en" ? raceEn(player.race_code) : null,
+              player.race_code !== null && player.race_code !== undefined ? "#" + player.race_code : null,
+            ], " · ")),
         ),
       );
 
@@ -985,11 +1062,11 @@
         el("td", { class: "cell-player" },
           el("strong", null, playerName(player)),
           (player.source_names || []).length
-            ? el("div", { class: "small muted" }, "источник: " + player.source_names.join(", "))
+            ? el("div", { class: "small muted" }, t("players.source", { names: player.source_names.join(", ") }))
             : null,
           (player.aliases || []).length ? aliases : null,
           (player.roles || []).length
-            ? el("div", { class: "small muted" }, "роль: " + player.roles.map(roleRu).join(", "))
+            ? el("div", { class: "small muted" }, t("players.roles", { roles: player.roles.map(roleLabel).join(", ") }))
             : null,
           evidenceDetails(player),
         ),
@@ -998,9 +1075,9 @@
       if (!player.matched) {
         row.append(
           el("td", null,
-            badge("нет в R-LIST", "badge-none"),
+            badge(t("common.notInRlist"), "badge-none"),
             player.confidence
-              ? el("div", { class: "small muted" }, "уверенность в данных: " + player.confidence)
+              ? el("div", { class: "small muted" }, t("players.confidenceData", { c: player.confidence }))
               : null,
           ),
         );
@@ -1020,10 +1097,10 @@
                 player.best_version !== null && player.best_version !== undefined ? "v" + player.best_version : null,
                 player.best_snapshot_date,
               ], " · ")),
-            player.rlist_name ? el("div", { class: "small" }, "в списке: " + player.rlist_name) : null,
+            player.rlist_name ? el("div", { class: "small" }, t("players.inList", { name: player.rlist_name })) : null,
             player.rlist_address ? el("div", { class: "small muted mono" }, player.rlist_address) : null,
             el("div", { class: "small match-line" },
-              "матч: ", confidenceBadge(player.match_confidence),
+              t("players.match"), confidenceBadge(player.match_confidence),
               player.match_reason ? ` (${player.match_reason})` : ""),
             (player.manual_notes || []).length
               ? el("div", { class: "manual-note small" }, player.manual_notes.join(" "))
@@ -1040,7 +1117,7 @@
           player.max_rating_date ? el("div", { class: "small muted" }, player.max_rating_date) : null,
           player.max_rating_rank !== null && player.max_rating_rank !== undefined
             ? el("div", { class: "small muted" },
-                "место #" + player.max_rating_rank +
+                t("players.place", { rank: player.max_rating_rank }) +
                 (player.max_rating_version !== null && player.max_rating_version !== undefined
                   ? ` · v${player.max_rating_version}` : ""))
             : null,
@@ -1058,7 +1135,7 @@
     if (unresolved.length) {
       section.append(
         el("p", null,
-          muted("Неразобранные ники: "),
+          muted(t("players.unresolved")),
           unresolved.map((item) => (typeof item === "string" ? item : item.name || JSON.stringify(item))).join(", ")),
       );
     }
@@ -1116,21 +1193,23 @@
       : null;
     const knownMissingDb = preliminaryDbs !== null && preliminaryDb === null;
     const missingDbTitle = raceDbName
-      ? `В архиве нет ${raceDbName} для этой расы` +
+      ? t("action.dbMissing", { db: raceDbName }) +
         (base.viewer_dbs_error ? ` (${base.viewer_dbs_error})` : "")
-      : "Раса игрока не определена";
+      : t("action.raceUndefined");
 
     function initialButtonState(kind) {
-      if (!hasRace) return { disabled: true, title: "Раса игрока не определена" };
+      if (!hasRace) return { disabled: true, title: t("action.raceUndefined") };
       if (knownMissingDb) return { disabled: true, title: missingDbTitle };
       if (lazy) {
         return {
           disabled: false,
-          title: `Открыть ${preliminaryDb ? preliminaryDb.name : raceDbName} в ` +
-            (kind === "vpa" ? "VPA" : "VPA DB Viewer"),
+          title: t("action.openIn", {
+            db: preliminaryDb ? preliminaryDb.name : raceDbName,
+            target: kind === "vpa" ? "VPA" : "VPA DB Viewer",
+          }),
         };
       }
-      return { disabled: true, title: "Загрузка списка DB…" };
+      return { disabled: true, title: t("action.dbLoading") };
     }
     const vpaInitial = initialButtonState("vpa");
     const jcInitial = initialButtonState("viewer");
@@ -1138,11 +1217,11 @@
     const reportButton = el("button", {
       class: "btn action-btn", type: "button",
       disabled: !report,
-      title: report ? "Открыть отчёт игрока" : "Отчёт игрока не найден в архиве",
-    }, "ОТЧЕТ");
+      title: report ? t("action.reportTitle") : t("action.reportMissing"),
+    }, t("action.report"));
     if (report) {
       reportButton.addEventListener("click", () =>
-        openReport(report.path, "Отчёт: " + playerName(player)));
+        openReport(report.path, () => t("action.reportViewerTitle", { name: playerName(player) })));
     }
 
     const vpaButton = el("button", {
@@ -1163,10 +1242,10 @@
       if (!actions.ready) return;
 
       let blockedTitle = null;
-      if (!raceDbName) blockedTitle = "Раса игрока не определена";
+      if (!raceDbName) blockedTitle = t("action.raceUndefined");
       else if (!db) {
         blockedTitle = actions.availability.dbs_error ||
-          `В архиве нет ${raceDbName} для этой расы`;
+          t("action.dbMissing", { db: raceDbName });
       }
 
       if (blockedTitle) {
@@ -1182,11 +1261,11 @@
       vpaButton.disabled = vpaBlocked;
       jcButton.disabled = jcBlocked;
       vpaButton.title = vpaBlocked
-        ? (actions.availability.vpa_error || "VPA недоступна")
-        : `Открыть ${db.name} в VPA`;
+        ? (actions.availability.vpa_error || t("action.vpaUnavailable"))
+        : t("action.openIn", { db: db.name, target: "VPA" });
       jcButton.title = jcBlocked
-        ? (actions.availability.viewer_error || "Просмотрщик недоступен")
-        : `Открыть ${db.name} в VPA DB Viewer`;
+        ? (actions.availability.viewer_error || t("action.viewerUnavailable"))
+        : t("action.openIn", { db: db.name, target: "VPA DB Viewer" });
     }
 
     if (!lazy) {
@@ -1194,7 +1273,7 @@
       ensureViewerDbs(base.id).then((result) => {
         actions.ready = true;
         if (result.error) {
-          vpaButton.title = jcButton.title = "Не удалось получить список DB: " + result.error;
+          vpaButton.title = jcButton.title = t("action.dbError", { error: result.error });
           return;
         }
         const data = result.data || {};
@@ -1209,7 +1288,7 @@
       const result = await ensureViewerDbs(base.id);
       if (result.error) {
         clear(status).append(
-          el("span", { class: "error" }, "Не удалось получить список DB: " + result.error));
+          el("span", { class: "error" }, t("action.dbError", { error: result.error })));
         return;
       }
 
@@ -1226,8 +1305,8 @@
         clear(status).append(
           el("span", { class: "error" },
             isVpa
-              ? (data.vpa_error || "VPA недоступна")
-              : (data.viewer_error || "Просмотрщик недоступен")));
+              ? (data.vpa_error || t("action.vpaUnavailable"))
+              : (data.viewer_error || t("action.viewerUnavailable"))));
         return;
       }
 
@@ -1236,14 +1315,14 @@
         clear(status).append(
           el("span", { class: "error" },
             raceDbName
-              ? `В архиве нет ${raceDbName} для этой расы`
-              : "Раса игрока не определена"));
+              ? t("action.dbMissing", { db: raceDbName })
+              : t("action.raceUndefined")));
         return;
       }
 
       button.disabled = true;
       clear(status).append(
-        el("span", { class: "muted" }, isVpa ? "Запускаю VPA…" : "Запускаю просмотрщик…"));
+        el("span", { class: "muted" }, isVpa ? t("action.launchingVpa") : t("action.launchingViewer")));
       try {
         const response = await fetch(isVpa ? "/api/vpa/open" : "/api/viewer/open", {
           method: "POST",
@@ -1255,8 +1334,8 @@
         clear(status).append(
           el("span", { class: "viewer-ok" },
             isVpa
-              ? `VPA запущен · PID ${payload.pid} · DB ${payload.db_name || db.name} · раса ${payload.race}`
-              : `VPA DB Viewer запущен · PID ${payload.pid} · DB ${payload.db_name || db.name}`));
+              ? t("action.vpaStarted", { pid: payload.pid, db: payload.db_name || db.name, race: payload.race })
+              : t("action.viewerStarted", { pid: payload.pid, db: payload.db_name || db.name })));
       } catch (error) {
         clear(status).append(
           el("span", { class: "error" },
@@ -1289,11 +1368,11 @@
     const entries = [
       ["FILES.BBS", notes.files_bbs],
       ["DESCRIPT.ION", notes.descript_ion],
-      ["Сводка", notes.summary],
+      [t("notes.summary"), notes.summary],
     ].filter(([, value]) => value);
-    const section = el("section", { class: "detail-section" }, el("h3", null, "Заметки"));
+    const section = el("section", { class: "detail-section" }, el("h3", null, t("notes.heading")));
     if (!entries.length) {
-      section.append(el("p", { class: "muted" }, "Заметок нет."));
+      section.append(el("p", { class: "muted" }, t("notes.none")));
       return section;
     }
     for (const [label, value] of entries) {
@@ -1325,9 +1404,9 @@
 
   function viewerSection(base) {
     const controls = el("div", { class: "viewer-controls" },
-      muted("Загрузка списка DB…", "small"));
+      muted(t("action.dbLoading"), "small"));
     const section = el("section", { class: "detail-section viewer-section" },
-      el("h3", null, "Просмотр базы"),
+      el("h3", null, t("viewer.heading")),
       controls,
     );
     ensureViewerDbs(base.id).then((result) => {
@@ -1339,7 +1418,7 @@
 
   function retryViewerDbs(base, controls) {
     state.viewerCache.delete(base.id);
-    clear(controls).append(muted("Загрузка списка DB…", "small"));
+    clear(controls).append(muted(t("action.dbLoading"), "small"));
     ensureViewerDbs(base.id).then((result) => {
       if (state.selectedId !== base.id) return;
       renderViewerControls(controls, base, result);
@@ -1350,11 +1429,11 @@
     clear(container);
     if (result.error) {
       container.append(
-        el("p", { class: "error small" }, "Не удалось получить список DB: " + result.error),
+        el("p", { class: "error small" }, t("action.dbError", { error: result.error })),
         el("button", {
           class: "btn small ghost", type: "button",
           on: { click: () => retryViewerDbs(base, container) },
-        }, "Повторить"),
+        }, t("viewer.retry")),
       );
       return;
     }
@@ -1366,13 +1445,13 @@
         el("div", { class: "viewer-row" },
           el("button", {
             class: "btn viewer-btn", type: "button", disabled: true,
-            title: "В архиве нет VPA DB",
-          }, "Просмотреть базу (VPA DB Viewer)"),
+            title: t("viewer.noDb"),
+          }, t("viewer.viewJava")),
           el("button", {
             class: "btn viewer-btn", type: "button", disabled: true,
-            title: "В архиве нет VPA DB",
-          }, "Просмотреть базу (VPA)"),
-          muted(data.dbs_error || "В архиве нет VPA DB", "small"),
+            title: t("viewer.noDb"),
+          }, t("viewer.viewVpa")),
+          muted(data.dbs_error || t("viewer.noDb"), "small"),
         ),
       );
       return;
@@ -1382,11 +1461,11 @@
     if (dbs.length > 1) {
       select = el("select", {
         class: "viewer-db-select",
-        "aria-label": "Выбор DB для просмотра",
+        "aria-label": t("viewer.selectAria"),
       });
       for (const db of dbs) {
         select.append(el("option", { value: db.path },
-          `${db.name} (${db.size_human || fmtSize(db.size)})${db.default ? " · по умолчанию" : ""}`));
+          `${db.name} (${db.size_human || fmtSize(db.size)})${db.default ? " · " + t("viewer.default") : ""}`));
       }
       const preferred = dbs.find((db) => db.default) || dbs[0];
       select.value = preferred.path;
@@ -1398,15 +1477,15 @@
 
     const javaButton = el("button", {
       class: "btn viewer-btn", type: "button",
-      title: "Открыть VPA DB в локальном Java-просмотрщике",
-    }, "Просмотреть базу (VPA DB Viewer)");
+      title: t("viewer.openJavaTitle"),
+    }, t("viewer.viewJava"));
     javaButton.addEventListener("click", () =>
       openViewer(base.id, selectedDb(), javaButton, javaStatus));
 
     const vpaButton = el("button", {
       class: "btn viewer-btn", type: "button",
-      title: "Открыть базу в настоящем VPA (клиент VGA Planets)",
-    }, "Просмотреть базу (VPA)");
+      title: t("viewer.openVpaTitle"),
+    }, t("viewer.viewVpa"));
     vpaButton.addEventListener("click", () =>
       openVpa(base.id, selectedDb(), vpaButton, vpaStatus));
 
@@ -1417,7 +1496,7 @@
         el("span", { class: "muted small" },
           dbs.length === 1
             ? `${dbs[0].name} (${dbs[0].size_human || fmtSize(dbs[0].size)})`
-            : `${dbs.length} DB в архиве`),
+            : t("viewer.dbCount", { n: dbs.length })),
       ),
       javaStatus,
       vpaStatus,
@@ -1425,19 +1504,19 @@
 
     if (data.viewer_available === false) {
       javaButton.disabled = true;
-      javaButton.title = data.viewer_error || "Просмотрщик недоступен";
-      javaStatus.append(el("span", { class: "muted" }, data.viewer_error || "Просмотрщик недоступен"));
+      javaButton.title = data.viewer_error || t("action.viewerUnavailable");
+      javaStatus.append(el("span", { class: "muted" }, data.viewer_error || t("action.viewerUnavailable")));
     }
     if (data.vpa_available === false) {
       vpaButton.disabled = true;
-      vpaButton.title = data.vpa_error || "VPA недоступна";
-      vpaStatus.append(el("span", { class: "muted" }, data.vpa_error || "VPA недоступна"));
+      vpaButton.title = data.vpa_error || t("action.vpaUnavailable");
+      vpaStatus.append(el("span", { class: "muted" }, data.vpa_error || t("action.vpaUnavailable")));
     }
   }
 
   async function openViewer(baseId, dbPath, button, status) {
     button.disabled = true;
-    clear(status).append(el("span", { class: "muted" }, "Запускаю просмотрщик…"));
+    clear(status).append(el("span", { class: "muted" }, t("action.launchingViewer")));
     try {
       const response = await fetch("/api/viewer/open", {
         method: "POST",
@@ -1451,12 +1530,15 @@
       const statusNode = clear(status);
       append(statusNode, [
         el("span", { class: "viewer-ok" },
-          `VPA DB Viewer запущен · PID ${payload.pid} · DB ${payload.db_name || dbPath.split("/").pop()}`),
-        payload.log ? el("div", { class: "muted mono tiny" }, "лог: " + payload.log) : null,
+          t("action.viewerStarted", {
+            pid: payload.pid,
+            db: payload.db_name || dbPath.split("/").pop(),
+          })),
+        payload.log ? el("div", { class: "muted mono tiny" }, t("viewer.log", { path: payload.log })) : null,
       ]);
     } catch (error) {
       clear(status).append(
-        el("span", { class: "error" }, "Не удалось запустить просмотрщик: " + error.message),
+        el("span", { class: "error" }, t("viewer.launchFail", { error: error.message })),
       );
     } finally {
       button.disabled = false;
@@ -1465,7 +1547,7 @@
 
   async function openVpa(baseId, dbPath, button, status) {
     button.disabled = true;
-    clear(status).append(el("span", { class: "muted" }, "Запускаю VPA…"));
+    clear(status).append(el("span", { class: "muted" }, t("action.launchingVpa")));
     try {
       const response = await fetch("/api/vpa/open", {
         method: "POST",
@@ -1479,12 +1561,16 @@
       const statusNode = clear(status);
       append(statusNode, [
         el("span", { class: "viewer-ok" },
-          `VPA запущен · PID ${payload.pid} · DB ${payload.db_name || dbPath.split("/").pop()} · раса ${payload.race}`),
-        payload.log ? el("div", { class: "muted mono tiny" }, "лог: " + payload.log) : null,
+          t("action.vpaStarted", {
+            pid: payload.pid,
+            db: payload.db_name || dbPath.split("/").pop(),
+            race: payload.race,
+          })),
+        payload.log ? el("div", { class: "muted mono tiny" }, t("viewer.log", { path: payload.log })) : null,
       ]);
     } catch (error) {
       clear(status).append(
-        el("span", { class: "error" }, "Не удалось запустить VPA: " + error.message),
+        el("span", { class: "error" }, t("viewer.vpaLaunchFail", { error: error.message })),
       );
     } finally {
       button.disabled = false;
@@ -1499,7 +1585,7 @@
         el("strong", null, external.title || external.id),
         el("code", { class: "small" }, external.id),
         external.kind ? badge(external.kind) : null,
-        external.damaged ? badge("повреждён", "badge-warn") : null,
+        external.damaged ? badge(t("badge.damaged"), "badge-warn") : null,
         external.confidence ? confidenceBadge(external.confidence) : null,
       ),
     );
@@ -1513,20 +1599,20 @@
           el("button", {
             class: "btn small ghost", type: "button",
             on: { click: () => openReport(path, path.split("/").pop()) },
-          }, "Открыть " + path.split("/").pop()),
+          }, t("reports.openExternal", { file: path.split("/").pop() })),
         );
       }
       card.append(actions);
     }
     if (external.utf8_zip) {
-      card.append(el("p", { class: "small muted" }, "UTF-8 архив: ", el("code", null, external.utf8_zip)));
+      card.append(el("p", { class: "small muted" }, t("reports.utf8Zip"), el("code", null, external.utf8_zip)));
     }
     if (!paths.length) {
       card.append(
         el("p", { class: "small muted" },
           external.damaged
-            ? "Архив повреждён, UTF-8 файлы не извлечены."
-            : "UTF-8 текст недоступен."),
+            ? t("reports.externalDamaged")
+            : t("reports.utf8Unavailable")),
       );
       if (artifact) {
         if ((artifact.notes || []).length) {
@@ -1535,7 +1621,7 @@
           card.append(notes);
         }
         if (artifact.members) {
-          card.append(el("p", { class: "small muted" }, `Файлов внутри архива: ${artifact.members}`));
+          card.append(el("p", { class: "small muted" }, t("reports.members", { n: artifact.members })));
         }
         if (artifact.summary) card.append(el("p", { class: "small" }, artifact.summary));
       }
@@ -1544,16 +1630,16 @@
   }
 
   function baseReportsSection(base) {
-    const section = el("section", { class: "detail-section" }, el("h3", null, "Отчёты"));
+    const section = el("section", { class: "detail-section" }, el("h3", null, t("reports.heading")));
     const reports = base.reports || [];
     const external = base.external_reports || [];
     if (!reports.length && !external.length) {
-      section.append(el("p", { class: "muted" }, "Отчётов для этой базы нет."));
+      section.append(el("p", { class: "muted" }, t("reports.none")));
       return section;
     }
 
     if (reports.length) {
-      section.append(el("h4", null, `Внутренние (из .7z) · ${reports.length}`));
+      section.append(el("h4", null, t("reports.internal", { n: reports.length })));
       const list = el("ul", { class: "report-items" });
       for (const report of reports) {
         list.append(
@@ -1563,14 +1649,14 @@
               el("div", { class: "small muted mono" }, report.path),
               el("div", { class: "small muted" },
                 joinList([
-                  report.lines !== null && report.lines !== undefined ? report.lines + " строк" : null,
+                  report.lines !== null && report.lines !== undefined ? t("reports.lines", { n: fmtNumber(report.lines) }) : null,
                   report.size !== null && report.size !== undefined ? fmtSize(report.size) : null,
                 ], " · ")),
             ),
             el("button", {
               class: "btn small", type: "button",
               on: { click: () => openReport(report.path, report.title || report.id) },
-            }, "Открыть отчёт"),
+            }, t("reports.open")),
           ),
         );
       }
@@ -1578,7 +1664,7 @@
     }
 
     if (external.length) {
-      section.append(el("h4", null, `Связанные REPORTS · ${external.length}`));
+      section.append(el("h4", null, t("reports.related", { n: external.length })));
       for (const item of external) section.append(externalReportCard(item));
     }
     return section;
@@ -1594,8 +1680,7 @@
       root.classList.remove("is-open");
       if (layout) layout.classList.remove("has-detail");
       root.append(
-        el("div", { class: "detail-empty" },
-          "Выберите базу в списке, чтобы увидеть игроков, R-LIST-матчи и отчёты."),
+        el("div", { class: "detail-empty" }, t("list.detailEmpty")),
       );
       return;
     }
@@ -1610,26 +1695,26 @@
           el("h2", null, base.title || base.archive || base.id),
           el("div", { class: "badges" },
             statusBadge(base.status),
-            base.date_suspect ? badge("дата сомнительна", "badge-warn") : null,
-            base.has_players ? badge("есть игроки", "badge-soft") : null,
+            base.date_suspect ? badge(t("common.dateSuspect"), "badge-warn") : null,
+            base.has_players ? badge(t("card.hasPlayers"), "badge-soft") : null,
           ),
         ),
         el("button", {
           class: "btn ghost detail-close", type: "button",
-          "aria-label": "Закрыть карточку базы",
+          "aria-label": t("detail.closeAria"),
           on: { click: () => selectBase(null) },
-        }, "Закрыть"),
+        }, t("detail.close")),
       ),
     );
 
     const meta = el("dl", { class: "meta-grid" });
     const metaRows = [
-      ["Дата", (base.date || "?") + (base.year ? ` (${base.year})` : "") + (base.date_suspect ? " · дата сомнительна" : "")],
-      ["Размер архива", fmtSize(base.archive_size)],
-      ["Игра", base.game || "—"],
-      ["Хост", base.host || "—"],
-      ["Источник даты", base.date_source || "—"],
-      ["SHA-256", base.sha256 || "—", "sha"],
+      [t("meta.date"), (base.date || "?") + (base.year ? ` (${base.year})` : "") + (base.date_suspect ? t("meta.dateSuspectSuffix") : "")],
+      [t("meta.size"), fmtSize(base.archive_size)],
+      [t("meta.game"), base.game || "—"],
+      [t("meta.host"), base.host || "—"],
+      [t("meta.dateSource"), base.date_source || "—"],
+      [t("meta.sha"), base.sha256 || "—", "sha"],
     ];
     for (const [label, value, cls] of metaRows) {
       meta.append(
@@ -1654,11 +1739,11 @@
     const table = el("table", { class: "players-table artifact-players" },
       el("thead", null,
         el("tr", null,
-          el("th", null, "Раса"),
-          el("th", null, "Игрок"),
-          el("th", null, "Адрес"),
-          el("th", null, "Планеты"),
-          el("th", null, "Рейтинг / MI"),
+          el("th", null, t("artifactTable.race")),
+          el("th", null, t("artifactTable.player")),
+          el("th", null, t("artifactTable.address")),
+          el("th", null, t("artifactTable.planets")),
+          el("th", null, t("artifactTable.rating")),
         ),
       ),
     );
@@ -1701,8 +1786,8 @@
     const result = el("div", { class: "famehall-result", hidden: true });
     const button = el("button", {
       class: "btn small ghost famehall-btn", type: "button",
-      title: "Найти партию этой игры в R-LIST HISTORY и FAMEHALL",
-    }, "Показать игру из FAMEHALL");
+      title: t("famehall.title"),
+    }, t("famehall.show"));
     const block = el("div", { class: "famehall-block" }, button, result);
     let loaded = false;
 
@@ -1710,13 +1795,13 @@
       if (loaded) {
         result.hidden = !result.hidden;
         button.textContent = result.hidden
-          ? "Показать игру из FAMEHALL"
-          : "Скрыть игру из FAMEHALL";
+          ? t("famehall.show")
+          : t("famehall.hide");
         return;
       }
       button.disabled = true;
       result.hidden = false;
-      clear(result).append(el("p", { class: "muted small" }, "Ищу игру в HISTORY/FAMEHALL…"));
+      clear(result).append(el("p", { class: "muted small" }, t("famehall.searching")));
       try {
         const response = await fetch(
           "/api/rlist-game?id=" + encodeURIComponent(artifact.id),
@@ -1727,11 +1812,11 @@
         }
         renderFamehallResult(result, payload);
         loaded = true;
-        button.textContent = "Скрыть игру из FAMEHALL";
+        button.textContent = t("famehall.hide");
       } catch (error) {
         clear(result).append(
           el("p", { class: "error small" },
-            "Не удалось загрузить игру из FAMEHALL: " + error.message));
+            t("famehall.loadError", { error: error.message })));
       } finally {
         button.disabled = false;
       }
@@ -1743,44 +1828,52 @@
     clear(container);
     container.append(
       el("div", { class: "famehall-meta small muted" },
-        `R-LIST срез v${payload.snapshot_version ?? "?"} · ${payload.snapshot_date || "?"}` +
-        (payload.note ? " · " + payload.note : "")),
+        t("famehall.snapshot", {
+          v: payload.snapshot_version ?? "?",
+          date: payload.snapshot_date || "?",
+        }) + (payload.note ? " · " + I18N.serverNote(payload.note) : "")),
     );
     const matches = payload.game_matches || [];
     if (!matches.length) {
       container.append(
-        el("p", { class: "muted small" }, "В HISTORY/FAMEHALL игра не найдена."));
+        el("p", { class: "muted small" }, t("famehall.notFound")));
       return;
     }
     for (const match of matches) container.append(famehallMatch(match));
   }
 
   function famehallMatch(match) {
-    const date = match.finished_date_iso || match.finished_date || "дата ?";
+    const date = match.finished_date_iso || match.finished_date || "?";
     const box = el("div", { class: "famehall-match" },
       el("div", { class: "famehall-head" },
         el("strong", null, `${match.game_id || "?"} · GM ${match.game_master || "?"}`),
         el("span", { class: "muted small" },
-          ` · ${date} · ср. рейтинг ${fmtNumber(match.avg_rating)} · score ${match.score}`),
+          ` · ${date} · ${t("famehall.avgRating", { rating: fmtNumber(match.avg_rating) })} · ` +
+          t("famehall.score", { score: match.score })),
         confidenceBadge(match.confidence),
       ),
     );
     if ((match.match_reasons || []).length) {
       const reasons = el("ul", { class: "famehall-reasons small muted" });
-      for (const reason of match.match_reasons) reasons.append(el("li", null, reason));
+      for (const reason of match.match_reasons) reasons.append(el("li", null, I18N.serverReason(reason)));
       box.append(reasons);
     }
     box.append(famehallPlayersTable(match.players || []));
     const context = match.famehall_last_game_players || [];
     if (context.length) {
-      const month = date.length >= 7 ? date.slice(0, 7) : "дату партии";
+      const month = date.length >= 7 ? date.slice(0, 7) : "?";
       const details = el("details", { class: "famehall-context small" },
-        el("summary", null, `FAMEHALL на ${month} · ${context.length}`));
+        el("summary", null, t("famehall.month", { month, n: context.length })));
       const list = el("ul", { class: "notes" });
       for (const row of context) {
         list.append(el("li", null,
-          `#${row.rank} ${row.name} · ${fmtNumber(row.rating)} · ${row.games} игр · ` +
-          `последняя ${row.last_game || "?"}`));
+          t("famehall.playerLine", {
+            rank: row.rank,
+            name: row.name,
+            rating: fmtNumber(row.rating),
+            games: row.games,
+            last: row.last_game || "?",
+          })));
       }
       details.append(list);
       box.append(details);
@@ -1790,17 +1883,17 @@
 
   function famehallPlayersTable(players) {
     if (!players.length) {
-      return el("p", { class: "muted small" }, "Участники партии в HISTORY не указаны.");
+      return el("p", { class: "muted small" }, t("famehall.noPlayers"));
     }
     const table = el("table", { class: "players-table famehall-players" },
       el("thead", null,
         el("tr", null,
-          el("th", null, "№"),
-          el("th", null, "Игрок"),
-          el("th", null, "Рейтинг до"),
-          el("th", null, "Партия"),
-          el("th", null, "После"),
-          el("th", null, "FAMEHALL: место / рейтинг / партий / последняя"),
+          el("th", null, t("famehall.headerOrder")),
+          el("th", null, t("famehall.headerPlayer")),
+          el("th", null, t("famehall.headerOld")),
+          el("th", null, t("famehall.headerGame")),
+          el("th", null, t("famehall.headerNew")),
+          el("th", null, t("famehall.headerFamehall")),
         ),
       ),
     );
@@ -1837,18 +1930,18 @@
           ),
         ),
         el("div", { class: "badges" },
-          artifact.damaged ? badge("повреждён", "badge-warn") : null,
+          artifact.damaged ? badge(t("badge.damaged"), "badge-warn") : null,
           artifact.confidence ? confidenceBadge(artifact.confidence) : null,
         ),
       ),
     );
 
     const metaRows = [];
-    if (artifact.game) metaRows.push(["Игра", artifact.game]);
-    if (artifact.host) metaRows.push(["Хост", artifact.host]);
-    if (artifact.date) metaRows.push(["Дата", artifact.date]);
-    if (artifact.author) metaRows.push(["Автор", artifact.author]);
-    if (artifact.encoding) metaRows.push(["Кодировка", artifact.encoding]);
+    if (artifact.game) metaRows.push([t("artifact.game"), artifact.game]);
+    if (artifact.host) metaRows.push([t("artifact.host"), artifact.host]);
+    if (artifact.date) metaRows.push([t("artifact.date"), artifact.date]);
+    if (artifact.author) metaRows.push([t("artifact.author"), artifact.author]);
+    if (artifact.encoding) metaRows.push([t("artifact.encoding"), artifact.encoding]);
     if (metaRows.length) {
       const meta = el("dl", { class: "meta-grid compact" });
       for (const [label, value] of metaRows) {
@@ -1862,18 +1955,18 @@
     if (isOrphanArtifact(artifact)) card.append(famehallBlock(artifact));
 
     if ((artifact.players || []).length) {
-      card.append(el("h4", null, `Игроки · ${artifact.players.length}`));
+      card.append(el("h4", null, t("reports.artifactPlayers", { n: artifact.players.length })));
       card.append(artifactPlayersTable(artifact.players));
     }
 
     if ((artifact.matches || []).length) {
-      card.append(el("h4", null, "Связь с базами"));
+      card.append(el("h4", null, t("reports.matchesHeading")));
       const list = el("ul", { class: "match-list" });
       for (const match of artifact.matches) {
         list.append(
           el("li", null,
-            match.archive ? el("code", null, match.archive) : muted("без базы"),
-            match.confidence ? badge(match.confidence) : null,
+            match.archive ? el("code", null, match.archive) : muted(t("reports.noBase")),
+            match.confidence ? confidenceBadge(match.confidence) : null,
             match.evidence ? el("div", { class: "small muted" }, match.evidence) : null,
           ),
         );
@@ -1883,7 +1976,7 @@
 
     const paths = artifact.utf8_paths || [];
     if (paths.length) {
-      card.append(el("h4", null, `UTF-8 файлы · ${paths.length}`));
+      card.append(el("h4", null, t("reports.utf8Files", { n: paths.length })));
       const actions = el("div", { class: "report-actions" });
       for (const path of paths) {
         actions.append(
@@ -1896,14 +1989,14 @@
       card.append(actions);
     }
     if (artifact.utf8_zip) {
-      card.append(el("p", { class: "small muted" }, "UTF-8 архив: ", el("code", null, artifact.utf8_zip)));
+      card.append(el("p", { class: "small muted" }, t("reports.utf8Zip"), el("code", null, artifact.utf8_zip)));
     }
     if (!paths.length) {
       card.append(
         el("p", { class: "muted small" },
           artifact.damaged
-            ? "Архив повреждён: UTF-8 текст не извлечён."
-            : "UTF-8 текст недоступен."),
+            ? t("reports.damagedNoUtf8")
+            : t("reports.utf8Unavailable")),
       );
     }
     if ((artifact.notes || []).length) {
@@ -1912,7 +2005,7 @@
       card.append(notes);
     }
     if (artifact.source_path) {
-      card.append(el("p", { class: "small muted" }, "Исходник: ", el("code", null, artifact.source_path)));
+      card.append(el("p", { class: "small muted" }, t("reports.source"), el("code", null, artifact.source_path)));
     }
     return card;
   }
@@ -1920,10 +2013,10 @@
   function renderReports() {
     const root = clear($("#report-list"));
     $("#reports-meta").textContent =
-      `${state.artifacts.length} артефактов REPORTS · UTF-8 копии в reports/external`;
+      t("reports.meta", { n: fmtNumber(state.artifacts.length) });
     $("#tab-reports-count").textContent = String(state.artifacts.length);
     if (!state.artifacts.length) {
-      root.append(el("p", { class: "muted" }, "Отчётов нет."));
+      root.append(el("p", { class: "muted" }, t("reports.noneAll")));
       return;
     }
     for (const artifact of state.artifacts) root.append(artifactCard(artifact));
@@ -1938,14 +2031,39 @@
     if (pre) pre.classList.toggle("wrap", $("#wrap-toggle").checked);
   }
 
+  function setViewerTitle() {
+    const factory = state.viewer.titleFactory;
+    const title = typeof factory === "function" ? factory() : factory;
+    $("#viewer-title").textContent = title || t("viewer.reportTitle");
+  }
+
+  function renderViewerBodyState() {
+    const body = $("#viewer-body");
+    if (!body) return;
+    const view = state.viewer.bodyState || { kind: "empty" };
+    if (view.kind === "loading") {
+      clear(body).append(el("p", { class: "muted" }, t("viewer.reportLoading")));
+    } else if (view.kind === "error") {
+      clear(body).append(el("p", { class: "error" }, t("viewer.reportError", { error: view.message })));
+    }
+  }
+
+  function refreshViewerUi() {
+    if (!$("#viewer") || $("#viewer").hidden) return;
+    setViewerTitle();
+    if (state.viewer.bodyState && state.viewer.bodyState.kind !== "text") renderViewerBodyState();
+  }
+
   async function openReport(path, title) {
     state.viewerReturnFocus = document.activeElement;
-    $("#viewer-title").textContent = title || "Отчёт";
+    state.viewer.path = path;
+    state.viewer.titleFactory = title || null;
+    state.viewer.bodyState = { kind: "loading" };
+    setViewerTitle();
     $("#viewer-path").textContent = path;
     $("#viewer").hidden = false;
     $("#viewer-close").focus();
-    const body = clear($("#viewer-body"));
-    body.append(el("p", { class: "muted" }, "Загрузка отчёта…"));
+    renderViewerBodyState();
 
     try {
       const response = await fetch("/api/report?path=" + encodeURIComponent(path), {
@@ -1962,13 +2080,13 @@
         throw new Error(message);
       }
       const text = await response.text();
-      clear(body).append(el("pre", { class: "report-pre" }, text));
+      state.viewer.bodyState = { kind: "text" };
+      clear($("#viewer-body")).append(el("pre", { class: "report-pre" }, text));
       applyWrap();
-      body.scrollTop = 0;
+      $("#viewer-body").scrollTop = 0;
     } catch (error) {
-      clear(body).append(
-        el("p", { class: "error" }, "Не удалось открыть отчёт: " + error.message),
-      );
+      state.viewer.bodyState = { kind: "error", message: error.message };
+      renderViewerBodyState();
     }
   }
 
@@ -1976,6 +2094,9 @@
     if ($("#viewer").hidden) return;
     $("#viewer").hidden = true;
     clear($("#viewer-body"));
+    state.viewer.path = null;
+    state.viewer.titleFactory = null;
+    state.viewer.bodyState = { kind: "empty" };
     if (state.viewerReturnFocus && typeof state.viewerReturnFocus.focus === "function") {
       state.viewerReturnFocus.focus();
     }
@@ -2001,6 +2122,41 @@
     }
     $("#view-bases").hidden = view !== "bases";
     $("#view-reports").hidden = view !== "reports";
+  }
+
+  // ---------------------------------------------------------------------
+  // Language switching
+  // ---------------------------------------------------------------------
+
+  function updateLangButtons() {
+    for (const button of $$(".lang-btn")) {
+      const active = button.dataset.lang === state.lang;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+  }
+
+  function rerenderImportUi() {
+    if (state.import.bannerReport) showImportBanner(state.import.bannerReport);
+    if (state.import.modalOpen && state.import.modalReport) {
+      openImportModal(state.import.modalReport, false);
+    }
+  }
+
+  function setLanguage(lang) {
+    if (!I18N.LANGS.includes(lang) || lang === state.lang) return;
+    state.lang = I18N.setLang(lang);
+    I18N.applyDocument();
+    updateLangButtons();
+    refreshFormatters();
+    buildFilterOptions();
+    renderStats();
+    renderGeneratedAt();
+    renderList();
+    renderReports();
+    renderDetail();
+    rerenderImportUi();
+    refreshViewerUi();
   }
 
   function bindControls() {
@@ -2047,6 +2203,10 @@
     });
 
     $("#reset").addEventListener("click", resetFilters);
+
+    for (const button of $$(".lang-btn")) {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    }
 
     for (const tab of $$(".tab")) {
       tab.addEventListener("click", () => switchView(tab.dataset.view));

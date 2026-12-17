@@ -1783,7 +1783,7 @@ def start_income_import_thread(httpd, project_root, income_dir):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "VPABaseWeb/1.0"
+    server_version = "VPABaseWeb/1.1"
     sys_version = ""
 
     # -- plumbing ----------------------------------------------------------

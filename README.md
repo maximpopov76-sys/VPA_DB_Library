@@ -1,6 +1,8 @@
 # VPA DB Library — Библиотека баз VGA Planets
 
-**Версия 1.0** · лицензия [MIT](LICENSE) · автор и владелец: **Max Popov (2026)**
+Русский · [English](README.en.md) · [Español](README.es.md)
+
+**Версия 1.1** · лицензия [MIT](LICENSE) · автор и владелец: **Max Popov (2026)**
 
 Библиотека игровых архивов и баз VGA Planets 3 с веб-каталогом для просмотра:
 **97 архивов** (`.7z`), **95 уникальных игроков**, **78 из них сопоставлены с
@@ -9,6 +11,10 @@ R-LIST**, **30 персональных отчётов игроков**, **16 в
 получилось после объединения 4 архивов DMB2 в один `DMB98.7z` (внутри 4 VPA DB
 и 7 отчётов). Для каждой базы можно открыть отчёт игрока, Java-просмотрщик
 `VPA DB Viewer` или настоящий нативный клиент VPA.
+
+В версии **1.1** интерфейс каталога переведён на три языка (RU/EN/ES);
+пополнение библиотеки через `INCOME_DB` и инструменты `tools/` появились уже
+в 1.0. История версий — в [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Посвящение и благодарности
 
@@ -30,6 +36,10 @@ VGAP-тусовка — FidoNet-эхи и конференции, живые о�
 
 - **Карточки 97 баз**: две колонки карточек и широкая панель деталей
   (на узких экранах деталь открывается поверх списка).
+- **Три языка интерфейса** (RU/EN/ES): переключатель флажками в правом верхнем
+  углу шапки; выбранный язык запоминается в браузере. Переводится интерфейс
+  каталога (включая названия рас), а исторические данные и отчёты остаются на
+  языке оригинала.
 - **Поиск** по игрокам, никам/алиасам, расам (ru/en), `id`, названию, хосту,
   игре и заметкам.
 - **Сортировки**: по году, игроку, расе, рейтингу, названию и числу игроков
@@ -143,7 +153,7 @@ py -3 web\server.py --host 127.0.0.1 --port 8766
 ## Структура проекта
 
 ```
-VPA_DB_Library/  (версия 1.0)
+VPA_DB_Library/  (версия 1.1)
 ├── README.md, LICENSE, THIRD_PARTY_NOTICES.md, CHANGELOG.md, .gitignore
 ├── start.sh                  # Linux/macOS-подобные: python3 + браузер
 ├── start.bat / start.cmd     # Windows: py -3/python + браузер
@@ -195,6 +205,16 @@ VPA_DB_Library/  (версия 1.0)
 (см. [`LICENSE`](LICENSE)). Сторонние компоненты, вложенные клиенты VPA,
 Java-просмотрщик, исторические данные и легаси-файлы VGA Planets описаны в
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Ссылки
+
+- Языки документации: [Русский](README.md) · [English](README.en.md) ·
+  [Español](README.es.md)
+- [CHANGELOG.md](CHANGELOG.md) — история версий
+- [LICENSE](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- [web/README.md](web/README.md) · [viewer/README.md](viewer/README.md) ·
+  [viewer/vpa/README.md](viewer/vpa/README.md)
+- [tools/README.md](tools/README.md) · [INCOME_DB/README.md](INCOME_DB/README.md)
 
 ## English abstract
 

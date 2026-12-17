@@ -131,6 +131,74 @@ a { color: var(--accent); }
   border-bottom-color: currentColor;
 }
 
+.topbar-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* ---------- language switch (RU / EN / ES flags) ---------- */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  margin-left: auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.lang-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lang-btn img {
+  display: block;
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  object-fit: cover;
+}
+
+.lang-btn:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.lang-btn.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(88, 166, 255, 0.4);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .tabs {
   display: flex;
   gap: 6px;
@@ -1150,9 +1218,15 @@ input::placeholder { color: #5f6d80; }
 }
 
 @media (max-width: 640px) {
-  .topbar { padding: 10px 14px; }
+  .topbar { padding: 10px 14px; gap: 8px 12px; }
   .brand h1 { font-size: 16px; }
   .brand h1 span { display: block; margin: 2px 0 0; }
+  .topbar-side { width: 100%; justify-content: flex-end; gap: 8px; }
+  .lang-switch { order: -1; margin-left: auto; }
+  .lang-btn { padding: 4px 5px; gap: 4px; }
+  .lang-btn .lang-code { display: none; }
+  .tabs { min-width: 0; }
+  .tab { padding: 6px 10px; font-size: 13px; gap: 6px; }
   .page { padding: 14px 12px 40px; }
   .stats { gap: 6px; }
   .stat { min-width: 96px; padding: 8px 10px; flex: 1 1 96px; }
@@ -1247,6 +1321,7 @@ input::placeholder { color: #5f6d80; }
 }
 .import-modal-list li { margin: 4px 0; }
 .import-modal-list .muted { color: var(--muted); }
+.import-modal-message { margin-top: 14px; }
 .import-pill {
   display: inline-block;
   padding: 1px 8px;
