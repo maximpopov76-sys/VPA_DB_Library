@@ -1,0 +1,2 @@
+Данные этого архива не удалось честно восстановить.
+Подробности - в analysis/reports/reports_index.json и who_is_in_report.md.

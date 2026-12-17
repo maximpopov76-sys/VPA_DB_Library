@@ -1,0 +1,1 @@
+java -jar jc.jar %1

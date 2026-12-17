@@ -1,0 +1,3055 @@
+{
+  "generated_at": "2026-12-16T18:30:44+00:00",
+  "source_dir": "vpa_db_top_bases/REPORTS",
+  "database_dir": "vpa_db_top_bases",
+  "artifacts": [
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/BORG",
+        "size": 297062,
+        "mtime": "2026-06-30T03:26:51+00:00",
+        "sha256": "5555a0bc81d696a053d77c9a4fa47e8a764ad46570e500b61ec4da71aef401c3"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/BORG"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 3,
+        "mojibake_ops": [
+          "UTF-8 → прочитан как CP866",
+          "UTF-8 → прочитан как CP866",
+          "UTF-8 → прочитан как CP866"
+        ],
+        "line_endings": {
+          "crlf": 232,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 3,
+        "newlines_after_normalization": 232
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 23870,
+        "chars": 14076,
+        "replacement_chars": 0,
+        "cyrillic": 9749,
+        "box_drawing": 22
+      },
+      "members": [],
+      "identity": {
+        "title": "VVHost Game A - итоговые «титры» (отчёт Замкиба)",
+        "summary": "Итоговый отчёт по партии VVHost Game A: разбор игры по расам, оценки, игроки с фидо-адресами, старые и новые рейтинги.",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246",
+        "date": "~2000 (Game A завершилась 09.02.2000; отчёты разосланы в марте-апреле 2000)",
+        "author": "Замкиб (заголовок «Отчет Замкиба») + комментарии Andrew Chernov",
+        "players": [
+          {
+            "race": "Cyborg",
+            "name": "Andrew Marchenko",
+            "address": "2:468/94",
+            "planets": 10,
+            "mi_score": 200,
+            "rating_old": 3550,
+            "rating_new": 6250
+          },
+          {
+            "race": "Empire",
+            "name": "Alexander Chervjakov",
+            "address": "2:5024/73.7",
+            "planets": 9,
+            "mi_score": 177,
+            "rating_old": 3050,
+            "rating_new": 5100
+          },
+          {
+            "race": "Fascist",
+            "name": "Artur Frolov",
+            "address": "artur@noo.kiev.ua",
+            "planets": 5,
+            "mi_score": 125,
+            "rating_old": 200,
+            "rating_new": 2500
+          },
+          {
+            "race": "Robotic",
+            "name": "Evgeny Bulanov",
+            "address": "2:5030/753",
+            "planets": 4,
+            "mi_score": 23,
+            "rating_old": 3800,
+            "rating_new": 3850
+          },
+          {
+            "race": "Rebel",
+            "name": "Vlad Petrenko",
+            "address": "2:463/246.75",
+            "planets": 0,
+            "mi_score": 20,
+            "rating_old": 650,
+            "rating_new": 1400
+          },
+          {
+            "race": "Crystalline",
+            "name": "Vladimir Zakharov",
+            "address": "2:5024/12.18",
+            "planets": 9,
+            "mi_score": -3,
+            "rating_old": 350,
+            "rating_new": 900
+          },
+          {
+            "race": "Fed (Federation)",
+            "name": "Andrey Vratsky",
+            "address": "2:5020/420.7",
+            "planets": 0,
+            "mi_score": -189,
+            "rating_old": 0,
+            "rating_new": 450
+          },
+          {
+            "race": "Privateer",
+            "name": "Alexander Sinelnikov",
+            "address": "2:463/990",
+            "planets": 1,
+            "mi_score": -223,
+            "rating_old": 350,
+            "rating_new": 500
+          },
+          {
+            "race": "Lizard",
+            "name": "Victor Arshavsky",
+            "address": "2:5020/1511",
+            "planets": 0,
+            "mi_score": -293,
+            "rating_old": 7350,
+            "rating_new": 5050
+          },
+          {
+            "race": "Colonial",
+            "name": "Evgeniy Mityaev",
+            "address": "2:5020/1057.22",
+            "planets": 12,
+            "mi_score": 4,
+            "rating_old": 0,
+            "rating_new": 0
+          }
+        ],
+        "matches": [
+          {
+            "archive": null,
+            "confidence": "high",
+            "evidence": "Точных совпадений нет: в vpa_db_top_bases нет баз VVHost Game A (есть только VVH_G5_8.7z - Game 5 и VVH_GD_A.7z - Game D того же хоста)."
+          }
+        ],
+        "notes": [
+          "Файл без расширения; имя BORG, но внутри - общий разбор по всем расам, а не отчёт борга.",
+          "Три слоя mojibake: UTF-8 трижды прочитан как CP866."
+        ]
+      },
+      "matches": [
+        {
+          "archive": null,
+          "confidence": "high",
+          "evidence": "Точных совпадений нет: в vpa_db_top_bases нет баз VVHost Game A (есть только VVH_G5_8.7z - Game 5 и VVH_GD_A.7z - Game D того же хоста)."
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/G04P04~1",
+        "size": 38865,
+        "mtime": "2026-06-30T03:26:26+00:00",
+        "sha256": "25ad30d1f70305b320454bfe56b2944b4477a4d8e6caf605c1db39203f1c8b5d"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/G04P04~1"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 1,
+        "mojibake_ops": [
+          "UTF-8 → прочитан как CP866"
+        ],
+        "line_endings": {
+          "crlf": 189,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 1,
+        "newlines_after_normalization": 189
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 15533,
+        "chars": 9164,
+        "replacement_chars": 0,
+        "cyrillic": 6135,
+        "box_drawing": 117
+      },
+      "members": [],
+      "identity": {
+        "title": "Отчёт по партии Game 04 (part 04), автор Максим Попов",
+        "summary": "Личный отчёт игрока «убиенного фаша» о партии Game 04: расстановка, ходы, разбор соседей и их игры. 39 ходов.",
+        "game": "Game 04",
+        "host": "/21 Host (Dmitry Kuzmin, 2:5002/21); эхо-конференция AUG.PLANETS, 2:5002/60.16",
+        "date": "2000-05-03 17:06 (заголовок сообщения; последний ход - 39-й)",
+        "author": "Максим Владимирович Попов (max popov, 2:5002/60.16)",
+        "players": [
+          {
+            "race": "Fascist (раса 4)",
+            "name": "Максим Попов (max popov)",
+            "address": "2:5002/60.16",
+            "role": "автор отчёта, играл фаша"
+          },
+          {
+            "race": "Rebel",
+            "name": "Алексей Ряховский",
+            "address": "2:5002/27.21",
+            "role": "заменил ребела /35 на каком-то ходу"
+          }
+        ],
+        "matches": [
+          {
+            "archive": "G04P04.7z",
+            "member": "otchet",
+            "confidence": "high",
+            "evidence": "Байт-в-байт: G04P04~1.encode('cp866') == otchet из G04P04.7z (15722 байта). Текст совпадает после нормализации CRLF."
+          }
+        ],
+        "notes": [
+          "FILES.BBS: «G04P04.RAR [04] 39, ?, Game 04, /21 Host» - 39 ходов и раса 04 совпадают с отчётом; игрок в каталоге был «?», теперь известен: Максим Попов.",
+          "Один слой mojibake: UTF-8 прочитан как CP866."
+        ]
+      },
+      "matches": [
+        {
+          "archive": "G04P04.7z",
+          "member": "otchet",
+          "confidence": "high",
+          "method": "точное совпадение байт",
+          "evidence": "unwrapped/utf-8: 15722 байт совпадают с G04P04.7z:otchet"
+        }
+      ]
+    },
+    {
+      "kind": "rar-archive",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/G9TXT.RAR",
+        "size": 28154,
+        "mtime": "2015-12-13T18:03:32+00:00",
+        "sha256": "77a8e3a123c3d0846d37e5b2130e3507c684f06bd3e8f646bb1924d5b46c55a8"
+      },
+      "utf8_outputs": [],
+      "utf8_zip": null,
+      "members": [
+        {
+          "name": "G9.BR0",
+          "source_size": 2413,
+          "source_sha256": "92378032094ee763c176777732e8745be7f128063a10a7c54e5cfc191c198323",
+          "conversion": {
+            "source_encoding": "utf-8",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "G9.BR1",
+          "source_size": 10171,
+          "source_sha256": "33e2e0bb48d35e3c46b1d44a1d8aa2fe0509b4ed75107c8894d85ca023323472",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.254,
+              "cp1251": 1.254
+            },
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "G9.BR2",
+          "source_size": 7913,
+          "source_sha256": "2af698f636423d79ba6ff7e67468a94e4e92bfe4b189757340a720b1cc5d52d5",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 0.776,
+              "cp1251": -0.562
+            },
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "G9.BRD",
+          "source_size": 7207,
+          "source_sha256": "7e6859d80c0639357f55eba6438b6451c492567e8cc114815d329c0f2544f4e6",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": -0.197,
+              "cp1251": -0.401
+            },
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "G9.FAS",
+          "source_size": 15803,
+          "source_sha256": "073515c35d2db05a3ffbd17e4373ab91e718ebd0c2513b6154688c364279923b",
+          "conversion": {
+            "source_encoding": "utf-8",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "G9.GM",
+          "source_size": 1024,
+          "source_sha256": "c844f25a0b5d4f1345b41e110fb8a7b385e526c037f3246af8f61ed4ba3db7f7",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 1,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": -1.396,
+              "cp1251": -1.536
+            },
+            "newlines_after_normalization": 1
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "method": "unrar x -kb",
+          "result": "partial (ошибки CRC/заголовков)",
+          "returncode": 3,
+          "files": 6,
+          "log": "analysis/reports/logs/G9TXT.RAR.unrar.log"
+        },
+        {
+          "method": "7z x",
+          "result": "failed",
+          "returncode": 2,
+          "log": "analysis/reports/logs/G9TXT.RAR.7z.log"
+        }
+      ],
+      "recovery": {
+        "recovery_record": {
+          "patched": true,
+          "offset": 26998,
+          "crc_old": "ecdb",
+          "crc_new": "3dfb"
+        },
+        "method": "rar r -y (CRC заголовка recovery record исправлен, cwd=tempdir)",
+        "returncode": 10,
+        "result": "failed",
+        "messages": [
+          "Searching for recovery record",
+          "Data recovery record found",
+          "Reconstructing G9TXT.RAR",
+          "G9.BR0 - the file header is corrupt",
+          "G9.BR0 - the file header is corrupt",
+          "G9.BR0 - the file header is corrupt",
+          "G9.BR1 - the file header is corrupt",
+          "G9.BR2 - the file header is corrupt",
+          "G9.BRD - the file header is corrupt",
+          "G9.FAS - the file header is corrupt",
+          "G9.GM - the file header is corrupt",
+          "G9.BR0 - the file header is corrupt"
+        ],
+        "log": "analysis/reports/logs/G9TXT.RAR.rar-repair.log",
+        "fixed_archive": "analysis/reports/repair_attempts/fixed.rr_G9TXT.RAR"
+      },
+      "output_check": {
+        "ok": false,
+        "reason": "нет читаемых данных"
+      },
+      "salvage_check": {
+        "G9.BR0": {
+          "bytes": 2413,
+          "cyrillic_share": 0.0,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 1.0
+        },
+        "G9.BR1": {
+          "bytes": 10171,
+          "cyrillic_share": 0.0,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 1.254
+        },
+        "G9.BR2": {
+          "bytes": 7913,
+          "cyrillic_share": 0.557,
+          "box_share": 0.183,
+          "marker_share": 0.0,
+          "plausibility": 0.776
+        },
+        "G9.BRD": {
+          "bytes": 7207,
+          "cyrillic_share": 0.152,
+          "box_share": 0.17,
+          "marker_share": 0.071,
+          "plausibility": -0.197
+        },
+        "G9.FAS": {
+          "bytes": 15803,
+          "cyrillic_share": 0.0,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 0.978
+        },
+        "G9.GM": {
+          "bytes": 1024,
+          "cyrillic_share": 0.063,
+          "box_share": 0.01,
+          "marker_share": 0.0,
+          "plausibility": -1.396
+        }
+      },
+      "salvage_unverified": true,
+      "damage_note": "REPORTS_utf8/G9TXT.RAR/DAMAGED.txt",
+      "identity": {
+        "title": "G9: набор отчётов (RAR) - ПОВРЕЖДЁН",
+        "summary": "6 файлов G9.BR0/BR1/BR2/BRD/FAS/GM. Архив RAR 2.0 от 15.12.1999. Данные не извлекаются: заголовки повреждены, декомпрессия даёт мусор.",
+        "game": "предположительно GAME9 (не доказано)",
+        "host": "неизвестен",
+        "date": "1999-12-15 (по заголовкам файлов)",
+        "author": "неизвестен",
+        "players": [],
+        "matches": [
+          {
+            "archive": null,
+            "confidence": "low",
+            "evidence": "Прямых совпадений имён/размеров с .7z нет. Гипотеза: Game 9 - единственная база «Game 9» в каталоге это SL_998_6.7z («[06] AS, 45, 1, Game 9, Solar Host»), но доказательств связи нет."
+          }
+        ],
+        "notes": [
+          "G9.BR0/BR1/BR2 - вероятно Bird-отчёты (BR), G9.BRD - Bird, G9.FAS - Fascist, G9.GM - GM."
+        ]
+      },
+      "matches": [
+        {
+          "archive": null,
+          "confidence": "low",
+          "evidence": "Прямых совпадений имён/размеров с .7z нет. Гипотеза: Game 9 - единственная база «Game 9» в каталоге это SL_998_6.7z («[06] AS, 45, 1, Game 9, Solar Host»), но доказательств связи нет."
+        }
+      ]
+    },
+    {
+      "kind": "rar-archive",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/GAM6TXT.RAR",
+        "size": 30051,
+        "mtime": "2015-12-13T18:03:32+00:00",
+        "sha256": "55472db6d2e9a48bc0a9dcf19a0ad6fb97b2bff36ab1f1e4a219280b5fc52d7f"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/GAM6TXT.RAR/G6.BRD",
+        "REPORTS_utf8/GAM6TXT.RAR/G6.EVL",
+        "REPORTS_utf8/GAM6TXT.RAR/G6.FAS",
+        "REPORTS_utf8/GAM6TXT.RAR/G6.GM",
+        "REPORTS_utf8/GAM6TXT.RAR/G6.PR1",
+        "REPORTS_utf8/GAM6TXT.RAR/G6.PR3",
+        "REPORTS_utf8/GAM6TXT.RAR/G6.RE1",
+        "REPORTS_utf8/GAM6TXT.RAR/G6.REB"
+      ],
+      "utf8_zip": "REPORTS_utf8/GAM6TXT.RAR.utf8.zip",
+      "members": [
+        {
+          "name": "G6.BRD",
+          "source_size": 5544,
+          "source_sha256": "657714d89576b23e0e54604bd8971716bc568661c403531f9862c1703f75998a",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 99,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.089,
+              "cp1251": 0.864
+            },
+            "newlines_after_normalization": 99
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.BRD",
+          "output_check": {
+            "ok": true,
+            "bytes": 9311,
+            "chars": 5445,
+            "replacement_chars": 0,
+            "cyrillic": 3866,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Artem Postoyan, 942:44/150.177 (Пят Фев 13 1998 17:44)",
+            "Subj : GAME6 - отчет Биpда"
+          ]
+        },
+        {
+          "name": "G6.EVL",
+          "source_size": 1614,
+          "source_sha256": "f4c4ae3e98d50dd9532fbb0ea66b8fe8638305b145ecf061d249c5db81bcd786",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 28,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.938,
+              "cp1251": 0.837
+            },
+            "newlines_after_normalization": 28
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.EVL",
+          "output_check": {
+            "ok": true,
+            "bytes": 2660,
+            "chars": 1586,
+            "replacement_chars": 0,
+            "cyrillic": 1074,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Serge Rychik, 2:463/501.6 (Втp Фев 17 1998 09:37)",
+            "To   : Andrey Fidrya",
+            "Subj : Game 6 - мое HO об участниках партии"
+          ]
+        },
+        {
+          "name": "G6.FAS",
+          "source_size": 9221,
+          "source_sha256": "af8844c121b6dd31c303812a34f432461683bdeba60f568ae28fd28a2b7971a6",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 138,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.074,
+              "cp1251": 0.856
+            },
+            "newlines_after_normalization": 138
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.FAS",
+          "output_check": {
+            "ok": true,
+            "bytes": 16148,
+            "chars": 9083,
+            "replacement_chars": 0,
+            "cyrillic": 7065,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Eugene Goroh, 2:463/510.4@fidonet.org (Чет Фев 12 1998 00:25)",
+            "Subj : Game 6 - Мемуары едобитого Фашиста"
+          ]
+        },
+        {
+          "name": "G6.GM",
+          "source_size": 1388,
+          "source_sha256": "6de07447fec2f1237e9dec513411cddc5b7d11a7c27dba42082736ea4aa58c9c",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 30,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.244,
+              "cp1251": 0.997
+            },
+            "newlines_after_normalization": 30
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.GM",
+          "output_check": {
+            "ok": true,
+            "bytes": 1596,
+            "chars": 1358,
+            "replacement_chars": 0,
+            "cyrillic": 238,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : yurik shestakov, 2:463/150@fidonet (Пят Фев 13 1998 14:12)",
+            "To   : TempRC",
+            "Subj : GAME6 at 2:463/150 is over"
+          ]
+        },
+        {
+          "name": "G6.PR1",
+          "source_size": 11037,
+          "source_sha256": "d9b09c39d1c2b89b13ba3559f2ca251aa051eabaaf626873eee8a9fcb5c69f8f",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 233,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.928,
+              "cp1251": 0.913
+            },
+            "newlines_after_normalization": 233
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.PR1",
+          "output_check": {
+            "ok": true,
+            "bytes": 18051,
+            "chars": 10804,
+            "replacement_chars": 0,
+            "cyrillic": 7247,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Andrey Fidrya, 2:463/103@fidonet (Суб Фев 14 1998 00:56)",
+            "Subj : Game 6 - отчет приватира"
+          ]
+        },
+        {
+          "name": "G6.PR3",
+          "source_size": 1126,
+          "source_sha256": "e88365078ad588b68a7bb8e3d507ed87c718016ce9bbc7a8ed352cafc6431c24",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 40,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.888,
+              "cp1251": 0.782
+            },
+            "newlines_after_normalization": 40
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.PR3",
+          "output_check": {
+            "ok": true,
+            "bytes": 1846,
+            "chars": 1086,
+            "replacement_chars": 0,
+            "cyrillic": 760,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Andrey Fidrya, 2:463/103@fidonet (Суб Фев 14 1998 00:58)",
+            "Subj : Game 6 - мое HO об участниках партии"
+          ]
+        },
+        {
+          "name": "G6.RE1",
+          "source_size": 5773,
+          "source_sha256": "1dfe10b41d9d3dda0ca6cf9e9d77ac837d8eb60d8245d293f1e364275b594a56",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 132,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.011,
+              "cp1251": 0.774
+            },
+            "newlines_after_normalization": 132
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.RE1",
+          "output_check": {
+            "ok": true,
+            "bytes": 9760,
+            "chars": 5641,
+            "replacement_chars": 0,
+            "cyrillic": 4119,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Vano Opulsky, 2:463/246.99 (Чет Фев 19 1998 19:56)",
+            "Subj : участники GAME6 глазами дядюшки Джедая"
+          ]
+        },
+        {
+          "name": "G6.REB",
+          "source_size": 19763,
+          "source_sha256": "e74565e515c5a484cd29c3e32e224d1f7e25b3ee2e53ba7ae201627102de4171",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 431,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.889,
+              "cp1251": 0.899
+            },
+            "newlines_after_normalization": 431
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.RAR/G6.REB",
+          "output_check": {
+            "ok": true,
+            "bytes": 31708,
+            "chars": 19332,
+            "replacement_chars": 0,
+            "cyrillic": 12312,
+            "box_drawing": 32
+          },
+          "fido_headers": [
+            "From : Vano Opulsky, 2:463/246.99 (Чет Фев 19 1998 19:52)",
+            "Subj : GAME6 at 2:463/150 - Воспоминания дядюшки Джедая"
+          ]
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "method": "unrar x -kb",
+          "result": "ok",
+          "returncode": 0,
+          "files": 8,
+          "log": "analysis/reports/logs/GAM6TXT.RAR.unrar.log"
+        }
+      ],
+      "recovery": null,
+      "output_check": {
+        "ok": true,
+        "members_ok": 8,
+        "members_total": 8
+      },
+      "salvage_check": {
+        "G6.BRD": {
+          "bytes": 5544,
+          "cyrillic_share": 0.697,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 2.089
+        },
+        "G6.EVL": {
+          "bytes": 1614,
+          "cyrillic_share": 0.665,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 1.938
+        },
+        "G6.FAS": {
+          "bytes": 9221,
+          "cyrillic_share": 0.766,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 2.074
+        },
+        "G6.GM": {
+          "bytes": 1388,
+          "cyrillic_share": 0.171,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 1.244
+        },
+        "G6.PR1": {
+          "bytes": 11037,
+          "cyrillic_share": 0.657,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 1.928
+        },
+        "G6.PR3": {
+          "bytes": 1126,
+          "cyrillic_share": 0.675,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 1.888
+        },
+        "G6.RE1": {
+          "bytes": 5773,
+          "cyrillic_share": 0.713,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 2.011
+        },
+        "G6.REB": {
+          "bytes": 19763,
+          "cyrillic_share": 0.623,
+          "box_share": 0.002,
+          "marker_share": 0.0,
+          "plausibility": 1.889
+        }
+      },
+      "salvage_unverified": true,
+      "utf8_zip_check": {
+        "members": 8,
+        "bad_utf8": [],
+        "ok": true
+      },
+      "identity": {
+        "title": "GAME6: файлы отчётов и GM-сводка (RAR)",
+        "summary": "8 файлов G6.* партии GAME6: отчёты игроков и GM-сводка с итоговыми местами.",
+        "game": "GAME6",
+        "host": "NoMore Station, yurik shestakov, 2:463/150@fidonet",
+        "date": "партия окончена 09.02.1998; файлы 15.12.1999",
+        "author": "участники партии (Bird Man Artem Postoyan, Vano Opulsky и др.)",
+        "players": [
+          {
+            "race": "Rebel",
+            "name": "Vano Opulsky",
+            "address": "2:463/246"
+          },
+          {
+            "race": "Lizard",
+            "name": "Alex Zavgorodniy",
+            "address": "2:463/246.1"
+          },
+          {
+            "race": "Robot",
+            "name": "Alex Kulik",
+            "address": "2:463/246.27"
+          },
+          {
+            "race": "Privateer",
+            "name": "Andrey Fidrya",
+            "address": "2:463/103"
+          },
+          {
+            "race": "BirdMan",
+            "name": "Artem Postoyan",
+            "address": "2:463/800"
+          },
+          {
+            "race": "Fed",
+            "name": "Dmitriy Romanov",
+            "address": "2:463/510.21"
+          },
+          {
+            "race": "Fascist",
+            "name": "Eugene Goroh",
+            "address": "2:463/510.4"
+          },
+          {
+            "race": "Cyborg",
+            "name": "Igor Komarov",
+            "address": "2:463/150.38"
+          },
+          {
+            "race": "Evil",
+            "name": "Serge Rychik",
+            "address": "2:463/150.6"
+          },
+          {
+            "race": "Crystal",
+            "name": "Vadim Bochechko",
+            "address": "2:463/150.17"
+          },
+          {
+            "race": "Colonial",
+            "name": "Artur Sirotynskiy",
+            "address": "2:463/150.17",
+            "role": "вышел из игры до 30 хода"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "Идентично GAM6TXT.zip (проверяется скриптом поэлементно).",
+          "Партия GAME6 (MI-4-100, карта R=800, 390 планет) шла на NoMore Station."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "zip-archive",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/GAM6TXT.zip",
+        "size": 28870,
+        "mtime": "2026-06-30T02:57:25+00:00",
+        "sha256": "1f90bb4151d55ce53d9e08cbb4a4c61f938278fc0e68d649080e37cc16a6cbd7"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/GAM6TXT.zip/G6.BRD",
+        "REPORTS_utf8/GAM6TXT.zip/G6.EVL",
+        "REPORTS_utf8/GAM6TXT.zip/G6.FAS",
+        "REPORTS_utf8/GAM6TXT.zip/G6.GM",
+        "REPORTS_utf8/GAM6TXT.zip/G6.PR1",
+        "REPORTS_utf8/GAM6TXT.zip/G6.PR3",
+        "REPORTS_utf8/GAM6TXT.zip/G6.RE1",
+        "REPORTS_utf8/GAM6TXT.zip/G6.REB"
+      ],
+      "utf8_zip": "REPORTS_utf8/GAM6TXT.zip.utf8.zip",
+      "members": [
+        {
+          "name": "G6.BRD",
+          "source_size": 5544,
+          "source_sha256": "657714d89576b23e0e54604bd8971716bc568661c403531f9862c1703f75998a",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 99,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.089,
+              "cp1251": 0.864
+            },
+            "newlines_after_normalization": 99
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.BRD",
+          "output_check": {
+            "ok": true,
+            "bytes": 9311,
+            "chars": 5445,
+            "replacement_chars": 0,
+            "cyrillic": 3866,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Artem Postoyan, 942:44/150.177 (Пят Фев 13 1998 17:44)",
+            "Subj : GAME6 - отчет Биpда"
+          ]
+        },
+        {
+          "name": "G6.EVL",
+          "source_size": 1614,
+          "source_sha256": "f4c4ae3e98d50dd9532fbb0ea66b8fe8638305b145ecf061d249c5db81bcd786",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 28,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.938,
+              "cp1251": 0.837
+            },
+            "newlines_after_normalization": 28
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.EVL",
+          "output_check": {
+            "ok": true,
+            "bytes": 2660,
+            "chars": 1586,
+            "replacement_chars": 0,
+            "cyrillic": 1074,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Serge Rychik, 2:463/501.6 (Втp Фев 17 1998 09:37)",
+            "To   : Andrey Fidrya",
+            "Subj : Game 6 - мое HO об участниках партии"
+          ]
+        },
+        {
+          "name": "G6.FAS",
+          "source_size": 9221,
+          "source_sha256": "af8844c121b6dd31c303812a34f432461683bdeba60f568ae28fd28a2b7971a6",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 138,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.074,
+              "cp1251": 0.856
+            },
+            "newlines_after_normalization": 138
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.FAS",
+          "output_check": {
+            "ok": true,
+            "bytes": 16148,
+            "chars": 9083,
+            "replacement_chars": 0,
+            "cyrillic": 7065,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Eugene Goroh, 2:463/510.4@fidonet.org (Чет Фев 12 1998 00:25)",
+            "Subj : Game 6 - Мемуары едобитого Фашиста"
+          ]
+        },
+        {
+          "name": "G6.GM",
+          "source_size": 1388,
+          "source_sha256": "6de07447fec2f1237e9dec513411cddc5b7d11a7c27dba42082736ea4aa58c9c",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 30,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.244,
+              "cp1251": 0.997
+            },
+            "newlines_after_normalization": 30
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.GM",
+          "output_check": {
+            "ok": true,
+            "bytes": 1596,
+            "chars": 1358,
+            "replacement_chars": 0,
+            "cyrillic": 238,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : yurik shestakov, 2:463/150@fidonet (Пят Фев 13 1998 14:12)",
+            "To   : TempRC",
+            "Subj : GAME6 at 2:463/150 is over"
+          ]
+        },
+        {
+          "name": "G6.PR1",
+          "source_size": 11037,
+          "source_sha256": "d9b09c39d1c2b89b13ba3559f2ca251aa051eabaaf626873eee8a9fcb5c69f8f",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 233,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.928,
+              "cp1251": 0.913
+            },
+            "newlines_after_normalization": 233
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.PR1",
+          "output_check": {
+            "ok": true,
+            "bytes": 18051,
+            "chars": 10804,
+            "replacement_chars": 0,
+            "cyrillic": 7247,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Andrey Fidrya, 2:463/103@fidonet (Суб Фев 14 1998 00:56)",
+            "Subj : Game 6 - отчет приватира"
+          ]
+        },
+        {
+          "name": "G6.PR3",
+          "source_size": 1126,
+          "source_sha256": "e88365078ad588b68a7bb8e3d507ed87c718016ce9bbc7a8ed352cafc6431c24",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 40,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.888,
+              "cp1251": 0.782
+            },
+            "newlines_after_normalization": 40
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.PR3",
+          "output_check": {
+            "ok": true,
+            "bytes": 1846,
+            "chars": 1086,
+            "replacement_chars": 0,
+            "cyrillic": 760,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Andrey Fidrya, 2:463/103@fidonet (Суб Фев 14 1998 00:58)",
+            "Subj : Game 6 - мое HO об участниках партии"
+          ]
+        },
+        {
+          "name": "G6.RE1",
+          "source_size": 5773,
+          "source_sha256": "1dfe10b41d9d3dda0ca6cf9e9d77ac837d8eb60d8245d293f1e364275b594a56",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 132,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.011,
+              "cp1251": 0.774
+            },
+            "newlines_after_normalization": 132
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.RE1",
+          "output_check": {
+            "ok": true,
+            "bytes": 9760,
+            "chars": 5641,
+            "replacement_chars": 0,
+            "cyrillic": 4119,
+            "box_drawing": 0
+          },
+          "fido_headers": [
+            "From : Vano Opulsky, 2:463/246.99 (Чет Фев 19 1998 19:56)",
+            "Subj : участники GAME6 глазами дядюшки Джедая"
+          ]
+        },
+        {
+          "name": "G6.REB",
+          "source_size": 19763,
+          "source_sha256": "e74565e515c5a484cd29c3e32e224d1f7e25b3ee2e53ba7ae201627102de4171",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 431,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.889,
+              "cp1251": 0.899
+            },
+            "newlines_after_normalization": 431
+          },
+          "utf8_path": "REPORTS_utf8/GAM6TXT.zip/G6.REB",
+          "output_check": {
+            "ok": true,
+            "bytes": 31708,
+            "chars": 19332,
+            "replacement_chars": 0,
+            "cyrillic": 12312,
+            "box_drawing": 32
+          },
+          "fido_headers": [
+            "From : Vano Opulsky, 2:463/246.99 (Чет Фев 19 1998 19:52)",
+            "Subj : GAME6 at 2:463/150 - Воспоминания дядюшки Джедая"
+          ]
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "method": "python zipfile",
+          "result": "ok",
+          "files": 8
+        }
+      ],
+      "recovery": null,
+      "output_check": {
+        "ok": true,
+        "members_ok": 8,
+        "members_total": 8
+      },
+      "utf8_zip_check": {
+        "members": 8,
+        "bad_utf8": [],
+        "ok": true
+      },
+      "identity": {
+        "title": "GAME6: файлы отчётов и GM-сводка (ZIP)",
+        "summary": "Те же 8 файлов G6.*, что и в GAM6TXT.RAR, в ZIP-версии.",
+        "game": "GAME6",
+        "host": "NoMore Station, yurik shestakov, 2:463/150@fidonet",
+        "date": "партия окончена 09.02.1998; файлы 15.12.1999",
+        "author": "участники партии",
+        "players": [],
+        "matches": [],
+        "notes": [
+          "Идентично GAM6TXT.RAR (проверяется скриптом поэлементно)."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "rar-archive",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/GAME2TXT.RAR",
+        "size": 22478,
+        "mtime": "2015-12-13T18:03:32+00:00",
+        "sha256": "6fd670a1060bd4bf3bc29f546880ae2727e50887002dd6d0ef69abf5ae09ddd9"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/2GM0.TXT",
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/2GM2.TXT",
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/2GM6.TXT",
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT2.TXT",
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT3.TXT",
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT6.TXT",
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT8.TXT",
+        "REPORTS_utf8/GAME2TXT.RAR/GAME2/GAME2END.TXT"
+      ],
+      "utf8_zip": "REPORTS_utf8/GAME2TXT.RAR.utf8.zip",
+      "members": [
+        {
+          "name": "GAME2/2GM0.TXT",
+          "source_size": 5346,
+          "source_sha256": "449d310e98519a26046a5a6bcb69c7d95930e1b94859281ea5ddd606169e619f",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 132,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.915,
+              "cp1251": 0.884
+            },
+            "newlines_after_normalization": 132
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/2GM0.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 8920,
+            "chars": 5214,
+            "replacement_chars": 0,
+            "cyrillic": 3462,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Vano Opulsky                        2:463/246       Чтв 26 Фев 98 18:12",
+            "To   : All                                                 Чтв 26 Фев 98 19:19",
+            "Subj : GAME2 глазами GM"
+          ]
+        },
+        {
+          "name": "GAME2/2GM2.TXT",
+          "source_size": 5552,
+          "source_sha256": "1153494d3681ab01a083a0f1f54db8ed4c242ce600a2d67121c94b2184d33f38",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 130,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.896,
+              "cp1251": 0.919
+            },
+            "newlines_after_normalization": 130
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/2GM2.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 9101,
+            "chars": 5422,
+            "replacement_chars": 0,
+            "cyrillic": 3435,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Vano Opulsky                        2:463/246       Чтв 26 Фев 98 17:47",
+            "To   : Sashko Ukradyga                                     Чтв 26 Фев 98 18:44",
+            "Subj : Отчет о Game2 - Лизардовский!"
+          ]
+        },
+        {
+          "name": "GAME2/2GM6.TXT",
+          "source_size": 5674,
+          "source_sha256": "2c1f82f4301f771d3f54bba01d745f6de35be840c0716fb6253840af65508ea8",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 117,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.916,
+              "cp1251": 0.896
+            },
+            "newlines_after_normalization": 117
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/2GM6.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 9387,
+            "chars": 5557,
+            "replacement_chars": 0,
+            "cyrillic": 3586,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Vano Opulsky                        2:463/246       Чтв 26 Фев 98 15:50",
+            "To   : Slava Korobko                                       Чтв 26 Фев 98 18:44",
+            "Subj : GAME2 - комментарий ГМ к \"запоздалому отчет Терминатора (Борга)\""
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT2.TXT",
+          "source_size": 5591,
+          "source_sha256": "18bd5f8a983469b2ff4b068545208a1d325e7769e36be52674572d18f09f2919",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 86,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.89,
+              "cp1251": 0.932
+            },
+            "newlines_after_normalization": 86
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT2.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 9690,
+            "chars": 5505,
+            "replacement_chars": 0,
+            "cyrillic": 3535,
+            "box_drawing": 325
+          },
+          "fido_headers": [
+            "From : Sashko Ukradyga                     2:463/357.19    Пон 23 Фев 98 00:09",
+            "To   : All                                                 Пон 23 Фев 98 08:00",
+            "Subj : Отчет о Game2 - Лизардовский!"
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT3.TXT",
+          "source_size": 1004,
+          "source_sha256": "192e5350130f5a5ae7e6b924c2ef9eba2e40f8486f9de182b8acc50198fc6f80",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 23,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.616,
+              "cp1251": 1.033
+            },
+            "newlines_after_normalization": 23
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT3.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 1587,
+            "chars": 981,
+            "replacement_chars": 0,
+            "cyrillic": 360,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Dennis Dzhura                       2:463/246.606   Срд 26 Фев 97 22:50",
+            "To   : All                                                 Птн 27 Фев 98 08:00",
+            "Subj : отчет game2 - птичий"
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT6.TXT",
+          "source_size": 9549,
+          "source_sha256": "d560030293f9affe4b52a6b5179e009af7d32fee99e0136bf74fd89b1ceb9950",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 156,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.028,
+              "cp1251": 0.884
+            },
+            "newlines_after_normalization": 156
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT6.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 16126,
+            "chars": 9393,
+            "replacement_chars": 0,
+            "cyrillic": 6489,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Slava Korobko                       2:463/246.11    Вск 15 Фев 98 14:05",
+            "To   : All                                                 Вск 15 Фев 98 14:28",
+            "Subj : GAME2 - запоздалый отчет Терминатора (Борга)"
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT8.TXT",
+          "source_size": 3264,
+          "source_sha256": "9a5599721982a326810c45282d999ddc90e78ece71647887e5f733f98eb7aff5",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 49,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.918,
+              "cp1251": 0.833
+            },
+            "newlines_after_normalization": 49
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/2REPORT8.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 5408,
+            "chars": 3215,
+            "replacement_chars": 0,
+            "cyrillic": 1947,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Igor SHashkov                       2:463/246.33    Пон 12 Янв 98 19:51",
+            "To   : All                                                 Втр 13 Янв 98 08:00",
+            "Subj : Game 2. Отчет Эвила..."
+          ]
+        },
+        {
+          "name": "GAME2/GAME2END.TXT",
+          "source_size": 2777,
+          "source_sha256": "80b000cb8967e6520f5a38ba6adb882119f35d5cb78fef0a22ba8cd697215fc5",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 69,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.031,
+              "cp1251": 1.008
+            },
+            "newlines_after_normalization": 69
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.RAR/GAME2/GAME2END.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 2858,
+            "chars": 2708,
+            "replacement_chars": 0,
+            "cyrillic": 86,
+            "box_drawing": 32
+          },
+          "fido_headers": []
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "method": "unrar x -kb",
+          "result": "ok",
+          "returncode": 0,
+          "files": 8,
+          "log": "analysis/reports/logs/GAME2TXT.RAR.unrar.log"
+        }
+      ],
+      "recovery": null,
+      "output_check": {
+        "ok": true,
+        "members_ok": 8,
+        "members_total": 8
+      },
+      "salvage_check": {
+        "GAME2/2GM0.TXT": {
+          "bytes": 5346,
+          "cyrillic_share": 0.648,
+          "box_share": 0.023,
+          "marker_share": 0.0,
+          "plausibility": 1.915
+        },
+        "GAME2/2GM2.TXT": {
+          "bytes": 5552,
+          "cyrillic_share": 0.619,
+          "box_share": 0.022,
+          "marker_share": 0.0,
+          "plausibility": 1.896
+        },
+        "GAME2/2GM6.TXT": {
+          "bytes": 5674,
+          "cyrillic_share": 0.632,
+          "box_share": 0.022,
+          "marker_share": 0.0,
+          "plausibility": 1.916
+        },
+        "GAME2/2REPORT2.TXT": {
+          "bytes": 5591,
+          "cyrillic_share": 0.632,
+          "box_share": 0.058,
+          "marker_share": 0.0,
+          "plausibility": 1.89
+        },
+        "GAME2/2REPORT3.TXT": {
+          "bytes": 1004,
+          "cyrillic_share": 0.359,
+          "box_share": 0.122,
+          "marker_share": 0.0,
+          "plausibility": 1.616
+        },
+        "GAME2/2REPORT6.TXT": {
+          "bytes": 9549,
+          "cyrillic_share": 0.68,
+          "box_share": 0.013,
+          "marker_share": 0.0,
+          "plausibility": 2.028
+        },
+        "GAME2/2REPORT8.TXT": {
+          "bytes": 3264,
+          "cyrillic_share": 0.597,
+          "box_share": 0.037,
+          "marker_share": 0.0,
+          "plausibility": 1.918
+        },
+        "GAME2/GAME2END.TXT": {
+          "bytes": 2777,
+          "cyrillic_share": 0.031,
+          "box_share": 0.012,
+          "marker_share": 0.0,
+          "plausibility": 1.031
+        }
+      },
+      "salvage_unverified": true,
+      "utf8_zip_check": {
+        "members": 8,
+        "bad_utf8": [],
+        "ok": true
+      },
+      "identity": {
+        "title": "GAME2: отчёты игроков и GM (RAR)",
+        "summary": "8 файлов отчётов партии GAME2 на VVHost: 2GM0/2GM2/2GM6, 2REPORT2/3/6/8, GAME2END (итоги хоста).",
+        "game": "GAME2",
+        "host": "VVHost (Vice Versa), Vano Opulsky, 2:463/246",
+        "date": "партия 03.08.1997 - 12.01.1998 (файлы декабрь 1999)",
+        "author": "GM Vano Opulsky и игроки",
+        "players": [
+          {
+            "race": "Player 1",
+            "name": "Alexander Badrak",
+            "address": "2:463/727"
+          },
+          {
+            "race": "Player 2",
+            "name": "Sashko Ukradyga",
+            "address": "2:463/246.19"
+          },
+          {
+            "race": "Player 3",
+            "name": "Denis Dzhura",
+            "address": "2:463/246.606"
+          },
+          {
+            "race": "Player 4",
+            "name": "Denis Popkov",
+            "address": "2:463/246.666"
+          },
+          {
+            "race": "Player 5",
+            "name": "Vitaliy Dybkaluk",
+            "address": "2:463/246.8"
+          },
+          {
+            "race": "Player 6",
+            "name": "Slava Korobko",
+            "address": "2:463/246.11"
+          },
+          {
+            "race": "Player 7",
+            "name": "Sergey Popov",
+            "address": "2:463/202.22"
+          },
+          {
+            "race": "Player 8",
+            "name": "Igor Shashkov",
+            "address": "2:463/246.33"
+          },
+          {
+            "race": "Player 9",
+            "name": "Igor Chumak",
+            "address": "2:463/246.19"
+          },
+          {
+            "race": "Player 10",
+            "name": "Artem Timofeev",
+            "address": "2:463/786"
+          },
+          {
+            "race": "Player 11",
+            "name": "Stas Gumanitsky",
+            "address": "2:463/246.13"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "Идентично GAME2TXT.zip (проверяется скриптом поэлементно).",
+          "Не путать с GGAME2_8.7z: там ДРУГАЯ GAME2 - «Белоносовская» (MONITOR.REF), хост Grizzly/Belonosov, победил владелец архива.",
+          "Итоги VVHost GAME2 (GAME2END.TXT): 11 участников, победитель - Cyborg (MI score 5573, 114 планет), партия MI 5/200, 51 ход."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "zip-archive",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/GAME2TXT.zip",
+        "size": 21552,
+        "mtime": "2026-06-30T03:30:13+00:00",
+        "sha256": "a62c2df6000a11995c50d00b46624c06b820cec96150693a4897ab228fb702a3"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/2GM0.TXT",
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/2GM2.TXT",
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/2GM6.TXT",
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT2.TXT",
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT3.TXT",
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT6.TXT",
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT8.TXT",
+        "REPORTS_utf8/GAME2TXT.zip/GAME2/GAME2END.TXT"
+      ],
+      "utf8_zip": "REPORTS_utf8/GAME2TXT.zip.utf8.zip",
+      "members": [
+        {
+          "name": "GAME2/2GM0.TXT",
+          "source_size": 5346,
+          "source_sha256": "449d310e98519a26046a5a6bcb69c7d95930e1b94859281ea5ddd606169e619f",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 132,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.915,
+              "cp1251": 0.884
+            },
+            "newlines_after_normalization": 132
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/2GM0.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 8920,
+            "chars": 5214,
+            "replacement_chars": 0,
+            "cyrillic": 3462,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Vano Opulsky                        2:463/246       Чтв 26 Фев 98 18:12",
+            "To   : All                                                 Чтв 26 Фев 98 19:19",
+            "Subj : GAME2 глазами GM"
+          ]
+        },
+        {
+          "name": "GAME2/2GM2.TXT",
+          "source_size": 5552,
+          "source_sha256": "1153494d3681ab01a083a0f1f54db8ed4c242ce600a2d67121c94b2184d33f38",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 130,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.896,
+              "cp1251": 0.919
+            },
+            "newlines_after_normalization": 130
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/2GM2.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 9101,
+            "chars": 5422,
+            "replacement_chars": 0,
+            "cyrillic": 3435,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Vano Opulsky                        2:463/246       Чтв 26 Фев 98 17:47",
+            "To   : Sashko Ukradyga                                     Чтв 26 Фев 98 18:44",
+            "Subj : Отчет о Game2 - Лизардовский!"
+          ]
+        },
+        {
+          "name": "GAME2/2GM6.TXT",
+          "source_size": 5674,
+          "source_sha256": "2c1f82f4301f771d3f54bba01d745f6de35be840c0716fb6253840af65508ea8",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 117,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.916,
+              "cp1251": 0.896
+            },
+            "newlines_after_normalization": 117
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/2GM6.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 9387,
+            "chars": 5557,
+            "replacement_chars": 0,
+            "cyrillic": 3586,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Vano Opulsky                        2:463/246       Чтв 26 Фев 98 15:50",
+            "To   : Slava Korobko                                       Чтв 26 Фев 98 18:44",
+            "Subj : GAME2 - комментарий ГМ к \"запоздалому отчет Терминатора (Борга)\""
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT2.TXT",
+          "source_size": 5591,
+          "source_sha256": "18bd5f8a983469b2ff4b068545208a1d325e7769e36be52674572d18f09f2919",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 86,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.89,
+              "cp1251": 0.932
+            },
+            "newlines_after_normalization": 86
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT2.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 9690,
+            "chars": 5505,
+            "replacement_chars": 0,
+            "cyrillic": 3535,
+            "box_drawing": 325
+          },
+          "fido_headers": [
+            "From : Sashko Ukradyga                     2:463/357.19    Пон 23 Фев 98 00:09",
+            "To   : All                                                 Пон 23 Фев 98 08:00",
+            "Subj : Отчет о Game2 - Лизардовский!"
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT3.TXT",
+          "source_size": 1004,
+          "source_sha256": "192e5350130f5a5ae7e6b924c2ef9eba2e40f8486f9de182b8acc50198fc6f80",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 23,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.616,
+              "cp1251": 1.033
+            },
+            "newlines_after_normalization": 23
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT3.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 1587,
+            "chars": 981,
+            "replacement_chars": 0,
+            "cyrillic": 360,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Dennis Dzhura                       2:463/246.606   Срд 26 Фев 97 22:50",
+            "To   : All                                                 Птн 27 Фев 98 08:00",
+            "Subj : отчет game2 - птичий"
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT6.TXT",
+          "source_size": 9549,
+          "source_sha256": "d560030293f9affe4b52a6b5179e009af7d32fee99e0136bf74fd89b1ceb9950",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 156,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 2.028,
+              "cp1251": 0.884
+            },
+            "newlines_after_normalization": 156
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT6.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 16126,
+            "chars": 9393,
+            "replacement_chars": 0,
+            "cyrillic": 6489,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Slava Korobko                       2:463/246.11    Вск 15 Фев 98 14:05",
+            "To   : All                                                 Вск 15 Фев 98 14:28",
+            "Subj : GAME2 - запоздалый отчет Терминатора (Борга)"
+          ]
+        },
+        {
+          "name": "GAME2/2REPORT8.TXT",
+          "source_size": 3264,
+          "source_sha256": "9a5599721982a326810c45282d999ddc90e78ece71647887e5f733f98eb7aff5",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 49,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.918,
+              "cp1251": 0.833
+            },
+            "newlines_after_normalization": 49
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/2REPORT8.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 5408,
+            "chars": 3215,
+            "replacement_chars": 0,
+            "cyrillic": 1947,
+            "box_drawing": 122
+          },
+          "fido_headers": [
+            "From : Igor SHashkov                       2:463/246.33    Пон 12 Янв 98 19:51",
+            "To   : All                                                 Втр 13 Янв 98 08:00",
+            "Subj : Game 2. Отчет Эвила..."
+          ]
+        },
+        {
+          "name": "GAME2/GAME2END.TXT",
+          "source_size": 2777,
+          "source_sha256": "80b000cb8967e6520f5a38ba6adb882119f35d5cb78fef0a22ba8cd697215fc5",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 69,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 1.031,
+              "cp1251": 1.008
+            },
+            "newlines_after_normalization": 69
+          },
+          "utf8_path": "REPORTS_utf8/GAME2TXT.zip/GAME2/GAME2END.TXT",
+          "output_check": {
+            "ok": true,
+            "bytes": 2858,
+            "chars": 2708,
+            "replacement_chars": 0,
+            "cyrillic": 86,
+            "box_drawing": 32
+          },
+          "fido_headers": []
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "method": "python zipfile",
+          "result": "ok",
+          "files": 8
+        }
+      ],
+      "recovery": null,
+      "output_check": {
+        "ok": true,
+        "members_ok": 8,
+        "members_total": 8
+      },
+      "utf8_zip_check": {
+        "members": 8,
+        "bad_utf8": [],
+        "ok": true
+      },
+      "identity": {
+        "title": "GAME2: отчёты игроков и GM (ZIP)",
+        "summary": "Те же 8 файлов GAME2/*.TXT, что и в GAME2TXT.RAR, в ZIP-версии.",
+        "game": "GAME2",
+        "host": "VVHost (Vice Versa), Vano Opulsky, 2:463/246",
+        "date": "партия 03.08.1997 - 12.01.1998",
+        "author": "GM Vano Opulsky и игроки",
+        "players": [],
+        "matches": [],
+        "notes": [
+          "Идентично GAME2TXT.RAR (проверяется скриптом поэлементно)."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "rar-archive",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/HHH11.RAR",
+        "size": 26675,
+        "mtime": "2015-12-13T18:03:32+00:00",
+        "sha256": "34f64dac172c691c6d4c94363edbe197f633258f8dfd69f97b20768488354667"
+      },
+      "utf8_outputs": [],
+      "utf8_zip": null,
+      "members": [
+        {
+          "name": "HHH97B-1.TXT",
+          "source_size": 3899,
+          "source_sha256": "f52fa4ddf2148c22171d52c60522105b73d69d12c7f8d93f63e3be95f09a968a",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": -1.796,
+              "cp1251": -2.007
+            },
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "HHH97B-4.TXT",
+          "source_size": 15162,
+          "source_sha256": "44277be5608170a9602231de3618335fd41b02cfc98a6212f9013ec7e7f1b5e3",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 0.427,
+              "cp1251": 0.042
+            },
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "HHH97B-5.TXT",
+          "source_size": 3120,
+          "source_sha256": "b3311ffa71000f52b6d1991ea6e00d9ec78a0efaf12e616b8389d8c9289912b1",
+          "conversion": {
+            "source_encoding": "cp1251",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 0.648,
+              "cp1251": 0.685
+            },
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "HHH97B-6.TXT",
+          "source_size": 3522,
+          "source_sha256": "7102cc4b7e8444ff9260b9bd507995d88f0683fe4e0ef762858708b27bce4e11",
+          "conversion": {
+            "source_encoding": "utf-8",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "HHH97B-A.TXT",
+          "source_size": 26993,
+          "source_sha256": "9ec154abc0c049c37128ddd2e6989585a34d5f5e6823cdc1d20f730403d2892a",
+          "conversion": {
+            "source_encoding": "cp1251",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 116,
+              "cr": 98
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": -0.521,
+              "cp1251": -0.348
+            },
+            "newlines_after_normalization": 214
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "method": "unrar x -kb",
+          "result": "partial (ошибки CRC/заголовков)",
+          "returncode": 3,
+          "files": 5,
+          "log": "analysis/reports/logs/HHH11.RAR.unrar.log"
+        },
+        {
+          "method": "7z x",
+          "result": "failed",
+          "returncode": 2,
+          "log": "analysis/reports/logs/HHH11.RAR.7z.log"
+        }
+      ],
+      "recovery": {
+        "recovery_record": {
+          "patched": true,
+          "offset": 25525,
+          "crc_old": "34c2",
+          "crc_new": "c2e2"
+        },
+        "method": "rar r -y (CRC заголовка recovery record исправлен, cwd=tempdir)",
+        "returncode": 10,
+        "result": "failed",
+        "messages": [
+          "Searching for recovery record",
+          "Data recovery record found",
+          "Reconstructing HHH11.RAR",
+          "HHH97B-1.TXT - the file header is corrupt",
+          "HHH97B-1.TXT - the file header is corrupt",
+          "HHH97B-1.TXT - the file header is corrupt",
+          "HHH97B-4.TXT - the file header is corrupt",
+          "HHH97B-5.TXT - the file header is corrupt",
+          "HHH97B-6.TXT - the file header is corrupt",
+          "HHH97B-A.TXT - the file header is corrupt",
+          "HHH97B-1.TXT - the file header is corrupt",
+          "HHH97B-4.TXT - the file header is corrupt"
+        ],
+        "log": "analysis/reports/logs/HHH11.RAR.rar-repair.log",
+        "fixed_archive": "analysis/reports/repair_attempts/fixed.rr_HHH11.RAR"
+      },
+      "output_check": {
+        "ok": false,
+        "reason": "нет читаемых данных"
+      },
+      "salvage_check": {
+        "HHH97B-1.TXT": {
+          "bytes": 3899,
+          "cyrillic_share": 0.051,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": -1.796
+        },
+        "HHH97B-4.TXT": {
+          "bytes": 15162,
+          "cyrillic_share": 0.383,
+          "box_share": 0.124,
+          "marker_share": 0.0,
+          "plausibility": 0.427
+        },
+        "HHH97B-5.TXT": {
+          "bytes": 3120,
+          "cyrillic_share": 0.0,
+          "box_share": 0.037,
+          "marker_share": 0.037,
+          "plausibility": 0.648
+        },
+        "HHH97B-6.TXT": {
+          "bytes": 3522,
+          "cyrillic_share": 0.0,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": -1.627
+        },
+        "HHH97B-A.TXT": {
+          "bytes": 26993,
+          "cyrillic_share": 0.0,
+          "box_share": 0.481,
+          "marker_share": 0.062,
+          "plausibility": -0.521
+        }
+      },
+      "salvage_unverified": true,
+      "damage_note": "REPORTS_utf8/HHH11.RAR/DAMAGED.txt",
+      "identity": {
+        "title": "HHH97B: отчёты High Hill Host (RAR) - ПОВРЕЖДЁН",
+        "summary": "5 файлов HHH97B-1/4/5/6/A.TXT. Архив RAR 2.0 от 03.07.1998. Данные не извлекаются: заголовки повреждены, декомпрессия даёт мусор.",
+        "game": "HHH97B (High Hill Host, партия 1997-1998)",
+        "host": "High Hill Host (HHH), Александр Сесса, 2:464/72",
+        "date": "1998-07-03 (по заголовкам файлов)",
+        "author": "неизвестен (отчёты хоста HHH)",
+        "players": [],
+        "matches": [
+          {
+            "archive": "HHH97B_A.7z",
+            "member": "HHH97B-*.TXT",
+            "confidence": "medium",
+            "evidence": "Те же имена HHH97B-1/4/5/6/A.TXT лежат в HHH97B_A.7z и hhh97b-a.7z, но это более ранняя версия (22.06.1998, размеры больше), а не те же байты."
+          }
+        ],
+        "notes": [
+          "10 «совпадений имён» - это один и тот же набор отчётов в двух копиях архива (HHH97B_A.7z и hhh97b-a.7z), а не разные базы."
+        ]
+      },
+      "matches": [
+        {
+          "archive": "HHH97B_A.7z",
+          "member": "HHH97B-1.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-1.TXT совпадает; размер 3899 против 5857"
+        },
+        {
+          "archive": "hhh97b-a.7z",
+          "member": "HHH97B-A/HHH97B-1.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-1.TXT совпадает; размер 3899 против 5857"
+        },
+        {
+          "archive": "HHH97B_A.7z",
+          "member": "HHH97B-4.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-4.TXT совпадает; размер 15162 против 25081"
+        },
+        {
+          "archive": "hhh97b-a.7z",
+          "member": "HHH97B-A/HHH97B-4.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-4.TXT совпадает; размер 15162 против 25081"
+        },
+        {
+          "archive": "HHH97B_A.7z",
+          "member": "HHH97B-5.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-5.TXT совпадает; размер 3120 против 7461"
+        },
+        {
+          "archive": "hhh97b-a.7z",
+          "member": "HHH97B-A/HHH97B-5.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-5.TXT совпадает; размер 3120 против 7461"
+        },
+        {
+          "archive": "HHH97B_A.7z",
+          "member": "HHH97B-6.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-6.TXT совпадает; размер 3522 против 5892"
+        },
+        {
+          "archive": "hhh97b-a.7z",
+          "member": "HHH97B-A/HHH97B-6.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-6.TXT совпадает; размер 3522 против 5892"
+        },
+        {
+          "archive": "HHH97B_A.7z",
+          "member": "HHH97B-A.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-A.TXT совпадает; размер 26993 против 45265"
+        },
+        {
+          "archive": "hhh97b-a.7z",
+          "member": "HHH97B-A/HHH97B-A.TXT",
+          "confidence": "low",
+          "method": "совпадение имени",
+          "evidence": "имя HHH97B-A.TXT совпадает; размер 26993 против 45265"
+        },
+        {
+          "archive": "HHH97B_A.7z",
+          "member": "HHH97B-*.TXT",
+          "confidence": "medium",
+          "evidence": "Те же имена HHH97B-1/4/5/6/A.TXT лежат в HHH97B_A.7z и hhh97b-a.7z, но это более ранняя версия (22.06.1998, размеры больше), а не те же байты."
+        }
+      ]
+    },
+    {
+      "kind": "rar-archive",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/HHHDMB.RAR",
+        "size": 44130,
+        "mtime": "2015-12-13T18:03:32+00:00",
+        "sha256": "1fa8211eb985fafebaea0542c36389bcce6794a84495183c5d6222caa50ab3e5"
+      },
+      "utf8_outputs": [],
+      "utf8_zip": null,
+      "members": [
+        {
+          "name": "DMB-1",
+          "source_size": 3858,
+          "source_sha256": "6e863380fde15f9e9100002d41c3cfeda3ca187451d07a917cddb2bbc4b95c9e",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 0
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 0.879,
+              "cp1251": 0.707
+            },
+            "newlines_after_normalization": 0
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        },
+        {
+          "name": "DMB-1.2",
+          "source_size": 20043,
+          "source_sha256": "cd2c48f062c8616b2c4b1e763de31e5060c0d47318ff4bc0f9b99f73bac751c5",
+          "conversion": {
+            "source_encoding": "cp866",
+            "mojibake_layers": 0,
+            "mojibake_ops": [],
+            "line_endings": {
+              "crlf": 0,
+              "lf": 0,
+              "cr": 12691
+            },
+            "replacement_chars": 0,
+            "roundtrip_ok": true,
+            "stages": 0,
+            "codec_scores": {
+              "cp866": 0.871,
+              "cp1251": 0.733
+            },
+            "newlines_after_normalization": 12691
+          },
+          "utf8_path": null,
+          "output_check": {
+            "ok": false,
+            "reason": "данные повреждены/нечитаемы - в UTF-8 не включались"
+          },
+          "fido_headers": []
+        }
+      ],
+      "extraction_attempts": [
+        {
+          "method": "unrar x -kb",
+          "result": "partial (ошибки CRC/заголовков)",
+          "returncode": 3,
+          "files": 2,
+          "log": "analysis/reports/logs/HHHDMB.RAR.unrar.log"
+        },
+        {
+          "method": "7z x",
+          "result": "failed",
+          "returncode": 2,
+          "log": "analysis/reports/logs/HHHDMB.RAR.7z.log"
+        }
+      ],
+      "recovery": {
+        "recovery_record": {
+          "patched": true,
+          "offset": 42912,
+          "crc_old": "fd16",
+          "crc_new": "8f33"
+        },
+        "method": "rar r -y (CRC заголовка recovery record исправлен, cwd=tempdir)",
+        "returncode": 10,
+        "result": "failed",
+        "messages": [
+          "Searching for recovery record",
+          "Data recovery record found",
+          "Reconstructing HHHDMB.RAR",
+          "DMB-1 - the file header is corrupt",
+          "DMB-1 - the file header is corrupt",
+          "DMB-1 - the file header is corrupt",
+          "DMB-1.2 - the file header is corrupt",
+          "DMB-1 - the file header is corrupt",
+          "DMB-1.2 - the file header is corrupt",
+          "DMB-1 - the file header is corrupt",
+          "No files found"
+        ],
+        "log": "analysis/reports/logs/HHHDMB.RAR.rar-repair.log",
+        "fixed_archive": "analysis/reports/repair_attempts/fixed.rr_HHHDMB.RAR"
+      },
+      "output_check": {
+        "ok": false,
+        "reason": "нет читаемых данных"
+      },
+      "salvage_check": {
+        "DMB-1": {
+          "bytes": 3858,
+          "cyrillic_share": 0.119,
+          "box_share": 0.126,
+          "marker_share": 0.0,
+          "plausibility": 0.879
+        },
+        "DMB-1.2": {
+          "bytes": 20043,
+          "cyrillic_share": 0.055,
+          "box_share": 0.0,
+          "marker_share": 0.0,
+          "plausibility": 0.871
+        }
+      },
+      "salvage_unverified": true,
+      "damage_note": "REPORTS_utf8/HHHDMB.RAR/DAMAGED.txt",
+      "identity": {
+        "title": "DMB: отчёты All Stars (RAR) - ПОВРЕЖДЁН",
+        "summary": "Файлы DMB-1 и DMB-1.2. Архив RAR 2.0 от 08-13.01.2000. Данные не извлекаются: заголовки повреждены, декомпрессия даёт мусор.",
+        "game": "DMB (All Stars, Superbases DMB1/DMB2)",
+        "host": "неизвестен (по FILES.BBS: DMB 1 = All Stars'97; DMB 2 = High Hill Host)",
+        "date": "2000-01-08 ... 2000-01-13 (по заголовкам файлов)",
+        "author": "неизвестен",
+        "players": [],
+        "matches": [
+          {
+            "archive": "DMB98_2.7z (и DMB98_4/7/X)",
+            "member": "DMB*.TXT",
+            "confidence": "low",
+            "evidence": "В DMB98_* лежат однотипные отчёты серии DMB (DMB2.TXT и др., внутри тоже mojibake). DMB-1 по FILES.BBS - это «DMB 1 -=All Stars'97=-», т.е. может относиться к ALL97_R2.7z, но прямых совпадений нет."
+          }
+        ],
+        "notes": []
+      },
+      "matches": [
+        {
+          "archive": "DMB98_2.7z (и DMB98_4/7/X)",
+          "member": "DMB*.TXT",
+          "confidence": "low",
+          "evidence": "В DMB98_* лежат однотипные отчёты серии DMB (DMB2.TXT и др., внутри тоже mojibake). DMB-1 по FILES.BBS - это «DMB 1 -=All Stars'97=-», т.е. может относиться к ALL97_R2.7z, но прямых совпадений нет."
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/VVHOST~1.OTC",
+        "size": 14693,
+        "mtime": "2026-06-30T03:15:35+00:00",
+        "sha256": "0d809e26fa2f147373a336fd6cc04d251626614c5dc74ae4f29768d386239c7d"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/VVHOST~1.OTC"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 0,
+        "mojibake_ops": [],
+        "line_endings": {
+          "crlf": 205,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 0,
+        "newlines_after_normalization": 205
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 14488,
+        "chars": 9849,
+        "replacement_chars": 0,
+        "cyrillic": 4277,
+        "box_drawing": 181
+      },
+      "members": [],
+      "identity": {
+        "title": "VVHost GameA: отчёт Cyborg (9)",
+        "summary": "Сообщение эха VGA.PLANETS: отчёт киборга по партии VVHost Game A.",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+        "date": "2000-04-17 09:44",
+        "author": "A. Chernov (A.Chernov@VAZ.ru), 2:5020/400",
+        "players": [
+          {
+            "race": "Cyborg",
+            "name": "A. Chernov",
+            "address": "2:5020/400",
+            "role": "автор сообщения"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "В теме указано «Cyborg(9)»; упоминается также Lizard."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/VVHOST~2.OTC",
+        "size": 10806,
+        "mtime": "2026-06-30T03:16:11+00:00",
+        "sha256": "99c54dba23668fa0cfaad964fb8f107c3877adc8fcf75c2403838f25360d55d4"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/VVHOST~2.OTC"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 0,
+        "mojibake_ops": [],
+        "line_endings": {
+          "crlf": 159,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 0,
+        "newlines_after_normalization": 159
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 10647,
+        "chars": 6594,
+        "replacement_chars": 0,
+        "cyrillic": 3818,
+        "box_drawing": 117
+      },
+      "members": [],
+      "identity": {
+        "title": "VVHost GameA: отчёт Бирдмена",
+        "summary": "Сообщение эха VGA.PLANETS: отчёт Bird Man по партии VVHost Game A.",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+        "date": "2000-04-03 13:31",
+        "author": "Ander Romanov, 2:463/246.21",
+        "players": [
+          {
+            "race": "Bird Man",
+            "name": "Ander Romanov",
+            "address": "2:463/246.21",
+            "role": "автор сообщения"
+          }
+        ],
+        "matches": [],
+        "notes": []
+      },
+      "matches": []
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/VVHOST~3.OTC",
+        "size": 166224,
+        "mtime": "2026-06-30T03:25:07+00:00",
+        "sha256": "8e0043ffef7ea6eefaef311261303489642276db58ddb41ba682daab9933f358"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/VVHOST~3.OTC"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 0,
+        "mojibake_ops": [],
+        "line_endings": {
+          "crlf": 1578,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 0,
+        "newlines_after_normalization": 1578
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 164646,
+        "chars": 96619,
+        "replacement_chars": 0,
+        "cyrillic": 67536,
+        "box_drawing": 243
+      },
+      "members": [],
+      "identity": {
+        "title": "VVHost GameA: отчёт Cyborg (1) - большой тред",
+        "summary": "Самое большое сообщение (166 КБ): развёрнутый отчёт киборга по VVHost Game A с цитатами переписки Cyborg и Robot.",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+        "date": "2000-03-27 12:40",
+        "author": "A. Chernov (A.Chernov@VAZ.ru), 2:5020/400",
+        "players": [
+          {
+            "race": "Cyborg",
+            "name": "A. Chernov",
+            "address": "2:5020/400",
+            "role": "автор сообщения"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "Упоминаются почти все расы партии: Cyborg, Empire, Fascist, Rebel, Privateer, Lizard, Crystalline, Colonial, Bird Man, Robotic, Federation."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/VVHOST~4.OTC",
+        "size": 9626,
+        "mtime": "2026-06-30T03:26:16+00:00",
+        "sha256": "9ef59639dd8a3874aafee3f64ed3a293869ff1fff76530f68563afde78701d57"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/VVHOST~4.OTC"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 0,
+        "mojibake_ops": [],
+        "line_endings": {
+          "crlf": 120,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 0,
+        "newlines_after_normalization": 120
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 9506,
+        "chars": 6014,
+        "replacement_chars": 0,
+        "cyrillic": 3258,
+        "box_drawing": 117
+      },
+      "members": [],
+      "identity": {
+        "title": "VVHost GameA: «здесь я молчать не буду - Крис»",
+        "summary": "Сообщение эха VGA.PLANETS: эмоциональный отчёт кристаллического (Крис).",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+        "date": "2000-03-14 13:28",
+        "author": "Vladimir Zakharov, 2:5024/73.32",
+        "players": [
+          {
+            "race": "Crystalline",
+            "name": "Vladimir Zakharov («Крис»)",
+            "address": "2:5024/73.32",
+            "role": "автор сообщения"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "В BORG тот же игрок указан как Crystalline 2:5024/12.18."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/VVHOST~5.OTC",
+        "size": 29773,
+        "mtime": "2026-06-30T03:26:19+00:00",
+        "sha256": "6e69ae567a58184f459cdbba78f7a514e3858a7c3e2a7863056c1f0349b8529a"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/VVHOST~5.OTC"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 0,
+        "mojibake_ops": [],
+        "line_endings": {
+          "crlf": 381,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 0,
+        "newlines_after_normalization": 381
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 29392,
+        "chars": 17821,
+        "replacement_chars": 0,
+        "cyrillic": 11337,
+        "box_drawing": 117
+      },
+      "members": [],
+      "identity": {
+        "title": "VVHost GameA: отчёт Эвила",
+        "summary": "Сообщение Vano Opulsky с отчётом игрока Evil (раса Evil Empire).",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+        "date": "2000-03-12 14:06",
+        "author": "Vano Opulsky, 2:463/246",
+        "players": [
+          {
+            "race": "Evil Empire",
+            "name": "Vano Opulsky",
+            "address": "2:463/246",
+            "role": "переслал отчёт"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "В теме «отчет Эвила»; в списке упомянуты Robotic, Rebel, Privateer, Lizard, Fed, Fascist."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/VVHOST~6.OTC",
+        "size": 23537,
+        "mtime": "2026-06-30T03:26:21+00:00",
+        "sha256": "40146562a55099445c93607adeed1ec1d25004e37b892e9036c975624c031f0c"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/VVHOST~6.OTC"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 0,
+        "mojibake_ops": [],
+        "line_endings": {
+          "crlf": 294,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 0,
+        "newlines_after_normalization": 294
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 23243,
+        "chars": 14424,
+        "replacement_chars": 0,
+        "cyrillic": 8585,
+        "box_drawing": 117
+      },
+      "members": [],
+      "identity": {
+        "title": "VVH GameA: отчёт Колоний",
+        "summary": "Сообщение эха VGA.PLANETS: отчёт Colonial по партии VVHost Game A.",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+        "date": "2000-03-12 19:23",
+        "author": "Slava Sheveljuk, 2:463/246.50",
+        "players": [
+          {
+            "race": "Colonial",
+            "name": "Slava Sheveljuk",
+            "address": "2:463/246.50",
+            "role": "автор сообщения"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "В BORG Colonial - Evgeniy Mityaev 2:5020/1057.22 (возможно, замена)."
+        ]
+      },
+      "matches": []
+    },
+    {
+      "kind": "text",
+      "source": {
+        "path": "vpa_db_top_bases/REPORTS/VVHOST~7.OTC",
+        "size": 10152,
+        "mtime": "2026-06-30T03:26:22+00:00",
+        "sha256": "7e4cd4c3d0f294c15426e4125a1014f5edfa5f13e6677b2dda516eca4842c664"
+      },
+      "utf8_outputs": [
+        "REPORTS_utf8/VVHOST~7.OTC"
+      ],
+      "utf8_zip": null,
+      "conversion": {
+        "source_encoding": "utf-8",
+        "mojibake_layers": 0,
+        "mojibake_ops": [],
+        "line_endings": {
+          "crlf": 145,
+          "lf": 0,
+          "cr": 0
+        },
+        "replacement_chars": 0,
+        "roundtrip_ok": true,
+        "stages": 0,
+        "newlines_after_normalization": 145
+      },
+      "output_check": {
+        "ok": true,
+        "bytes": 10007,
+        "chars": 6794,
+        "replacement_chars": 0,
+        "cyrillic": 2435,
+        "box_drawing": 377
+      },
+      "members": [],
+      "identity": {
+        "title": "VVHost: GAMEA is over",
+        "summary": "Сообщение о завершении партии VVHost Game A (с цитатой письма от 09.02.2000).",
+        "game": "VVHost Game A",
+        "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+        "date": "2000-03-12 13:27 (цитируемое письмо - 2000-02-09 22:36)",
+        "author": "Vano Opulsky, 2:463/246",
+        "players": [
+          {
+            "race": "GameMaster",
+            "name": "Vano Opulsky",
+            "address": "2:463/246",
+            "role": "хост, автор"
+          }
+        ],
+        "matches": [],
+        "notes": [
+          "Ключевое доказательство даты окончания Game A - 09.02.2000."
+        ]
+      },
+      "matches": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+
+                    V I C E   V E R S A  H O S T
+                     ===========================
+                         The VGA Planets Host
+                            Kiev, Ukraine
+                 Since June,13 1997 (Friday,13-th ;-)
+
+ GameMaster : Vano Opulsky (Иван Опульский) HostName   :        VVHost
+    FidoNet : 2:463/246                     Хост-робот :      Vpl Host
+ PlanetsNet : 942:44/17@Planets             Адреса     : 2:463/246.246
+  DataPhone : (380-44) 2466062 (CM)             vvhost@garants.kiev.ua
+ VoicePhone : (380-44) 2200281 (09-21)          vvhost@grizzly.kiev.ua
+     E-Mail : opulsky@garants.kiev.ua
+              vv@grizzly.kiev.ua
+
+  ID партии                  GAME2
+  Host                       3.22.014 (up to 3.22.020)
+  Cценарий                   MI 5/200
+  Партия началась            03.08.97
+  Партия окончилась          12.01.98
+
+  Участники партии :
+
+  Player - 1   - "Alexander Badrak"  - 2:463/727     
+  Player - 2   - "Sashko Ukradyga"   - 2:463/246.19  
+  Player - 3   - "Denis Dzhura"      - 2:463/246.606 
+  Player - 4   - "Denis Popkov"      - 2:463/246.666 
+  Player - 5   - "Vitaliy Dybkaluk"  - 2:463/246.8   
+  Player - 6   - "Slava Korobko"     - 2:463/246.11  
+  Player - 7   - "Sergey Popov"      - 2:463/202.22  
+  Player - 8   - "Igor Shashkov"     - 2:463/246.33  
+  Player - 9   - "Igor Chumak"       - 2:463/246.19  
+  Player - 10  - "Artem Timofeev"    - 2:463/786     
+  Player - 11  - "Stas Gumanitsky"   - 2:463/246.13  
+
+  01-12-1998   09:35:25    Turn Number:  51
+
+  <<< Message From Referee >>>
+
+ Current game status :
+
+ Race          Planets    Score
+────────────────────────────────
+ Cyborg           14       206
+ Robotic          11       115
+ Privateer        13       104
+ Lizard            8        27
+ Rebel             5         0
+ Fascist           2       -10
+ Fed               0       -47
+ Colonial          0       -76
+ Bird Man          0      -108
+ Crystalline       0      -114
+ Empire            0      -122
+
+                              STAR      CAPITAL
+  RACE       SCORE    PLANETS  BASES     SHIPS     FREIGHTERS
+ Cyborg       5573     114      31        70        13
+ Robotic      3146     96       11        85        16
+ Privateer    2289     60       9         60        9
+ Lizard       2255     59       7         81        15
+ Rebel        1412     39       6         29        12
+ Fascist      735      10       4         15        5
+ Crystalline  424      8        2         10        4
+ Fed          125      5        0         7         5
+ Colonial     71       5        0         2         1
+ Empire       61       6        0         0         1
+ Bird Man     10       1        0         0         0
+

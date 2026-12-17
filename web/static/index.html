@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог баз VGA Planets: игроки, расы, R-LIST и отчёты.">
+  <title>VGA Planets — базы, игроки и отчёты</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>VGA&nbsp;Planets <span>базы · игроки · отчёты</span></h1>
+      <p class="brand-credit">
+        <span>Версия 1.0</span>
+        <span class="brand-credit-sep" aria-hidden="true">·</span>
+        <span>© 2026 Max Popov</span>
+        <span class="brand-credit-sep" aria-hidden="true">·</span>
+        <a class="brand-credit-link" href="https://github.com/maximpopov76-sys/VPA_DB_Library" target="_blank" rel="noopener noreferrer" aria-label="Репозиторий проекта на GitHub">GitHub</a>
+      </p>
+      <p id="generated-at" class="muted small"></p>
+    </div>
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab is-active" id="tab-bases" data-view="bases" type="button" aria-pressed="true">
+        Базы <span class="tab-count" id="tab-bases-count"></span>
+      </button>
+      <button class="tab" id="tab-reports" data-view="reports" type="button" aria-pressed="false">
+        Отчёты REPORTS <span class="tab-count" id="tab-reports-count"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div id="import-banner" class="import-banner" role="status" aria-live="polite" hidden></div>
+    <section id="view-bases" class="view">
+      <div id="stats" class="stats" aria-label="Сводка"></div>
+
+      <div class="toolbar">
+        <div class="field field-wide">
+          <label for="q">Поиск</label>
+          <input id="q" type="search" autocomplete="off"
+                 placeholder="Игрок, ник, алиас, раса, id, title, host, notes…">
+        </div>
+        <div class="field">
+          <label for="sort">Сортировка</label>
+          <select id="sort">
+            <option value="year">По году</option>
+            <option value="player">По игроку (A→Z)</option>
+            <option value="race">По расе / коду</option>
+            <option value="rank">По лучшему месту</option>
+            <option value="title">По названию / архиву</option>
+            <option value="players">По числу игроков</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dir">Направление</label>
+          <select id="dir">
+            <option value="desc">По убыванию / новые</option>
+            <option value="asc">По возрастанию / старые</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="year">Год</label>
+          <select id="year"></select>
+        </div>
+        <div class="field">
+          <label for="race">Раса</label>
+          <select id="race"></select>
+        </div>
+        <div class="field">
+          <label for="player">Игрок</label>
+          <input id="player" list="player-list" autocomplete="off" placeholder="Имя, ник или алиас">
+          <datalist id="player-list"></datalist>
+        </div>
+        <label class="check"><input type="checkbox" id="only-players"> Только с игроками</label>
+        <label class="check"><input type="checkbox" id="only-matched"> Только найденные в R-LIST</label>
+        <button id="reset" class="btn ghost" type="button">Сбросить фильтры</button>
+      </div>
+
+      <div class="list-meta">
+        <p id="shown-count" class="strong">Загрузка…</p>
+        <p id="active-filters" class="muted small"></p>
+      </div>
+
+      <div class="layout">
+        <div id="base-list" class="base-list" aria-label="Список баз"></div>
+        <aside id="detail" class="detail" aria-live="polite">
+          <div class="detail-empty">
+            Выберите базу в списке, чтобы увидеть игроков, R-LIST-матчи и отчёты.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-reports" class="view" hidden>
+      <div class="section-head">
+        <h2>Отчёты REPORTS</h2>
+        <p id="reports-meta" class="muted"></p>
+      </div>
+      <div id="report-list" class="report-list"></div>
+    </section>
+  </main>
+
+  <div id="viewer" class="viewer" hidden>
+    <div class="viewer-backdrop" data-close-viewer></div>
+    <div class="viewer-panel" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+      <header class="viewer-head">
+        <div class="viewer-caption">
+          <h2 id="viewer-title">Отчёт</h2>
+          <p id="viewer-path" class="muted small mono"></p>
+        </div>
+        <div class="viewer-actions">
+          <label class="check small"><input type="checkbox" id="wrap-toggle"> Перенос строк</label>
+          <button id="viewer-close" class="btn ghost" type="button">Закрыть</button>
+        </div>
+      </header>
+      <div id="viewer-body" class="viewer-body">
+        <p class="muted">Загрузка…</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="import-modal" class="import-modal" hidden>
+    <div class="import-modal-backdrop" data-close-import></div>
+    <div class="import-modal-panel" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <header class="import-modal-head">
+        <div>
+          <h2 id="import-modal-title">Импорт новых баз</h2>
+          <p id="import-modal-sub" class="muted small"></p>
+        </div>
+        <button id="import-modal-close" class="btn ghost" type="button">Закрыть</button>
+      </header>
+      <div id="import-modal-body" class="import-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

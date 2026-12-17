@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.opencode/
+
+# Tool state / incoming import workspace (runtime, not part of release)
+tools/.state/
+INCOME_DB/*
+!INCOME_DB/README.md
+!INCOME_DB/.gitkeep
+
+# Runtime data is part of the library and must NOT be ignored:
+# data/, reports/, viewer/, vpa_db_top_bases/, VGAP_Rlist_db/
+# Temporary server caches live outside the project (<tmp>).

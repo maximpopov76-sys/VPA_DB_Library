@@ -1,0 +1,131 @@
+ -- Примечание: Lazer Host - Andrey Chuprakov 2:5020/392.31
+ --               CWS Host - Nik Paramzin 2:5002/7
+ --               /21 Host - Dmitry Kuzmin 2:5002/21
+ --                    HHH - High Hill Host, Александр Сесса 2:464/72
+ --                  LKKSH - Lost KK Soul Host, Dmitry Shimalin, 5002/50.22
+ --                    VVH - Vice Versa Host, Vano Opulsky
+ --                     GH - Grizzly Host, Mike Belonosov, ??
+
+ -- Сокращения имен игроков.
+
+ -- AR - Alexey Ryahovsky
+ -- ARj - кго младший брат :)
+ -- MB - Max Buldukyan
+ -- AG - Alexander Gulak, ex 5002/40.5
+ -- Foma - Viktor Grachev,   5002/35
+ -- DK - Dmitry Kuzmin,  2:5002/21
+ -- DT - Dmitry Tetuhin, 2:5002/42
+ -- SM - Sergey Murzin,  2:5002/7.21
+ -- IM - Igor Markevich
+ -- IMo- Igor Monahov, ??
+ -- IS - Ihor Shashkov, ??
+ -- AS - Alexandre Sinelnikov, 2:5080/114.220
+ -- JM - John Matvievsky, ??
+ -- GO - George Osipov, ??
+ -- YB - Yaroslav Berezhovsky
+ -- AI - Alex Ivlev
+ -- VO - Vano Opulsky
+
+ -- Супер БАЗЫ!
+ -- DMB 1 -=All Stars'97=-
+ALL97_R2.RAR       [02] AI, 81 ,1,
+
+ -- DMB 2 [High Hill Host] mi4/200 -=All stars'98=-
+dmb98_4.rar        [04] IM, 91, 1, DMB2 [ftp://ftp.apex.dp.ua/pub/dos/vgap/rating/hh_798_4.zip]
+DMB98_7.RAR        [07] JM, 91, 2, DMB2
+DMB98_2.RAR        [02] IMo,91, 5, DMB2
+DMB98.7z           [02,03,04,07] IMo, 91, DMB2 (merged DMB98_2/4/7/X)
+
+ -- Мои партейки
+01NOV3-3.RAR       [03] 64, 1, Game 01, Lazer Host
+G04P04.RAR         [04] 39, ?, Game 04, /21 Host
+G03_P05.RAR        [05] 49, 1, Game 03, CWS-Host
+UMUT`98.RAR        [06] not finished `98
+VplHst57.rar       [07] 39,ГЕНОЦИД, замена 23 ход, Mango Dreams VPLHost, Game 5
+g04p06.rar         [06] Game 04, Lost KK Soul Host
+priv.rar 	   [05] заменялся 5-6 ходов - открыл счет в МИ (win)
+
+ -- Мои дуэли
+1LAYER7.RAR        [07] vs AR[4], ARj[9], MB[2]
+D#1-11P.RAR        [11] vs AG[10] win!
+DUEL#5.RAR         [05] vs AG[7]  win!
+DUEL569.RAR        [06] vs AR[9], Foma[5]
+DUEL9-11.RAR       [09] vs AR[11] lose!
+LKKS-D#2.RAR       [11] vs AR[09] not finished
+LOC9.RAR           [07] vs AR[9], Foma[5]
+VICH#8.RAR         [02] MB,AR[8], ARj[9] not finished
+
+ -- Дуэль Киб против прива
+g5duel6.rar        [06] vs SM[5], lose!
+DUEL05.RAR         [05] vs MP[06], win!
+g05duel.rar        [5-6] сводная база дуэли
+
+ -- Дуэль Крейзи-гидра
+CHYDRAM.RAR        [2,3,4,7,b]  MP, 22, 1, Crazy Hydra, LKKSH
+CHYDRAS.RAR        [1,6,8,9,10] SM, 22, 2, Crazy Hydra, LKKSH
+
+ -- Игры на B-HOST
+GAME_C_5.RAR       [05] NP, 69, 4, Game C, B-HOST
+GAME_C_8.RAR       [08] AS, 69, 1, Game C, B-HOST
+GAMED_8.RAR        [08] IM, 61, 1, Game D, B-HOST [ftp://ftp.apex.dp.ua/pub/dos/vgap/rating/gamed_8.rar]
+BHOST_E.RAR        [01] JM, 89, 1, Game E, B-HOST [ftp://ftp.apex.dp.ua/pub/dos/vgap/rating/bhost_e.rar]
+GAME_G.RAR         [11] NP, 66, 6, Game G, B-HOST
+GJ6_BH.RAR         [06] NP, 64, 2, Game J, B-HOST
+
+ -- Игры на /21 Host (без рефери)
+G03P01.RAR         [01] DK,  69, Game 03, /21 Host
+G04P01.RAR         [01] DK, 162, Game 04, /21 Host
+G04P03.RAR         [03] DT, 162, Game 04, /21 Host
+G06P07.RAR         [07] SM,  76, Game 06, /21 Host
+
+ -- CWS Host
+G2P11-98.RAR       [11] SM,  59, 1, Game 02, CWS Host
+
+ -- игры на High Hill Host
+HH_A96_5.RAR       [05] GO, GAME A, HHH
+HHH97B_A.RAR       [10] High Hill Host mi5/200 Rebel 1-е место Vano Opulsky "Быстрый союз - скорое окончание партии" 10 против  9, 1, 11, 7, 2
+
+ -- Solar Host
+SL_998_6.RAR       [06] AS, 45, 1, Game 9, Solar Host
+CRAZY198.RAR       [04] YB, 48, 2, Crazy1-98, Solar Host
+VVH_G5_8.RAR       [08] IS, 60, 2, Game 5, VVH
+VVH_GD_A.RAR       [10] IS, 81, 1, Game D, VVH
+
+ - игры на Grizzly Host
+GGAME8_7.RAR       [07] IS, , 1, GAME 8, GH
+CRAZY3_7.RAR       [07] JM, 45, 1, Grazy3
+GGAME2_8.RAR       [08] Grizzly  Host  mi4/200 Evil Empire  1-е место Igor SHashkov   "Как надо новичкам играть против мастеров" :) 8 против 11, 6, 4, 3, 1
+
+ -- Прочие базы
+GARZ.RAR           [04] Гарц, not finished
+MAXBULD.RAR        [02] MB,   not finished
+TRY_MAP.RAR        Map for Crazy Hydra 5x5
+GGAME8_7.RAR       [07] IS, , 1, GAME 8, GH
+
+ -- DMB's
+HH_798_4.RAR       [04] IM,  91, DMB2 [ftp://ftp.apex.dp.ua/pub/dos/vgap/rating/hh_798_4.zip]
+HH_798_4.ZIP       [04] IM,  91, DMB2 [ftp://ftp.apex.dp.ua/pub/dos/vgap/rating/hh_798_4.zip]
+Game74.rar         [02] IMo, 91, 1st, DMB2
+HHH97D-1.ZIP       [01] KK, Game D [http://users.i.com.ua/~shashkov/FILES/BASE/HHH97D-1.ZIP]
+G3P3FLSH.RAR       [03] 53, 1, Game 03 Flash Host (MI 5/200)
+FMS972-8.ZIP       [08] EG, Game 2 [http://users.i.com.ua/~shashkov/FILES/BASE/FMS972-8.ZIP]
+
+ -- Vice Versa Host
+ -- отчеты
+GAME7TXT.ZIP       -=Vice Versa Host= GAME 7 reports! [http://users.i.com.ua/~shashkov/FILES/GAME7TXT.ZIP]
+ -- игры
+VVH_G5_8.RAR       [08] IS, 60, 2, Game 5, VVH
+VVH_GD_A.RAR       [10] IS, 81, 1, Game D, VVH
+
+ - Kondratij HOST
+K799-11.zip        [11] Game K-799 (mi4/200) [http://hermes.spaceports.com/~jadeite/download/K799-11.zip]
+
+ -FMS Host
+FMS972-1.ZIP       тарасюк 1+6 [http://www.i.com.ua/~shashkov/FILES/BASE/FMS972-1.ZIP]
+FMS972-6.ZIP       kopytov [http://www.i.com.ua/~shashkov/FILES/BASE/FMS972-6.ZIP]
+
+Join121.zip        [11] Если кто-то хочет знать, что представляет из себя типичная партия на PlanetsServer'е, то это она и есть.
+FOR_9.RAR 	   Не законченные партии со стороны Cyborg'а
+priv110.zip 	   Игра шла на Firefall. Вышел на замену в этой партии с 46 хода. До меня играл Георгий Янев. Основной союзник - птица. Другие союзники: ящер, фашист, кристалл. Основной противник - борг. Победа по тимскору.
+w2priv.rar 	   WOLF HOST (WOLFISH-2) - Privateer, 1 место, Dmitry Beshencev [http://www.elecom.ru/~planets/archive/w2priv.rar]
+02ncrys.rar 	   Laser Host (02NOV) - Crystalline, 1-2 место, Alex Yaburov [http://www.elecom.ru/~planets/archive/02ncrys.rar]

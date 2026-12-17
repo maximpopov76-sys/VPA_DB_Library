@@ -1,0 +1,760 @@
+{
+ "generated_at": "2026-12-17T20:45:38",
+ "generator": "VPA DB Library tooling",
+ "source": "vpa_db_top_bases/REPORTS",
+ "artifacts": [
+  {
+   "id": "BORG",
+   "kind": "text",
+   "title": "VVHost Game A - итоговые «титры» (отчёт Замкиба)",
+   "summary": "Итоговый отчёт по партии VVHost Game A: разбор игры по расам, оценки, игроки с фидо-адресами, старые и новые рейтинги.",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246",
+   "date": "~2000 (Game A завершилась 09.02.2000; отчёты разосланы в марте-апреле 2000)",
+   "author": "Замкиб (заголовок «Отчет Замкиба») + комментарии Andrew Chernov",
+   "players": [
+    {
+     "race": "Cyborg",
+     "name": "Andrew Marchenko",
+     "address": "2:468/94",
+     "planets": 10,
+     "mi_score": 200,
+     "rating_old": 3550,
+     "rating_new": 6250
+    },
+    {
+     "race": "Empire",
+     "name": "Alexander Chervjakov",
+     "address": "2:5024/73.7",
+     "planets": 9,
+     "mi_score": 177,
+     "rating_old": 3050,
+     "rating_new": 5100
+    },
+    {
+     "race": "Fascist",
+     "name": "Artur Frolov",
+     "address": "artur@noo.kiev.ua",
+     "planets": 5,
+     "mi_score": 125,
+     "rating_old": 200,
+     "rating_new": 2500
+    },
+    {
+     "race": "Robotic",
+     "name": "Evgeny Bulanov",
+     "address": "2:5030/753",
+     "planets": 4,
+     "mi_score": 23,
+     "rating_old": 3800,
+     "rating_new": 3850
+    },
+    {
+     "race": "Rebel",
+     "name": "Vlad Petrenko",
+     "address": "2:463/246.75",
+     "planets": 0,
+     "mi_score": 20,
+     "rating_old": 650,
+     "rating_new": 1400
+    },
+    {
+     "race": "Crystalline",
+     "name": "Vladimir Zakharov",
+     "address": "2:5024/12.18",
+     "planets": 9,
+     "mi_score": -3,
+     "rating_old": 350,
+     "rating_new": 900
+    },
+    {
+     "race": "Fed (Federation)",
+     "name": "Andrey Vratsky",
+     "address": "2:5020/420.7",
+     "planets": 0,
+     "mi_score": -189,
+     "rating_old": 0,
+     "rating_new": 450
+    },
+    {
+     "race": "Privateer",
+     "name": "Alexander Sinelnikov",
+     "address": "2:463/990",
+     "planets": 1,
+     "mi_score": -223,
+     "rating_old": 350,
+     "rating_new": 500
+    },
+    {
+     "race": "Lizard",
+     "name": "Victor Arshavsky",
+     "address": "2:5020/1511",
+     "planets": 0,
+     "mi_score": -293,
+     "rating_old": 7350,
+     "rating_new": 5050
+    },
+    {
+     "race": "Colonial",
+     "name": "Evgeniy Mityaev",
+     "address": "2:5020/1057.22",
+     "planets": 12,
+     "mi_score": 4,
+     "rating_old": 0,
+     "rating_new": 0
+    }
+   ],
+   "matches": [
+    {
+     "archive": null,
+     "confidence": "high",
+     "evidence": "Точных совпадений нет: в vpa_db_top_bases нет баз VVHost Game A (есть только VVH_G5_8.7z - Game 5 и VVH_GD_A.7z - Game D того же хоста)."
+    }
+   ],
+   "utf8_paths": [
+    "reports/external/BORG"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/BORG",
+   "source_sha256": "5555a0bc81d696a053d77c9a4fa47e8a764ad46570e500b61ec4da71aef401c3",
+   "encoding": "utf-8",
+   "notes": [
+    "Файл без расширения; имя BORG, но внутри - общий разбор по всем расам, а не отчёт борга.",
+    "Три слоя mojibake: UTF-8 трижды прочитан как CP866."
+   ],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "G04P04~1",
+   "kind": "text",
+   "title": "Отчёт по партии Game 04 (part 04), автор Максим Попов",
+   "summary": "Личный отчёт игрока «убиенного фаша» о партии Game 04: расстановка, ходы, разбор соседей и их игры. 39 ходов.",
+   "game": "Game 04",
+   "host": "/21 Host (Dmitry Kuzmin, 2:5002/21); эхо-конференция AUG.PLANETS, 2:5002/60.16",
+   "date": "2000-05-03 17:06 (заголовок сообщения; последний ход - 39-й)",
+   "author": "Максим Владимирович Попов (max popov, 2:5002/60.16)",
+   "players": [
+    {
+     "race": "Fascist (раса 4)",
+     "name": "Максим Попов (max popov)",
+     "address": "2:5002/60.16",
+     "role": "автор отчёта, играл фаша"
+    },
+    {
+     "race": "Rebel",
+     "name": "Алексей Ряховский",
+     "address": "2:5002/27.21",
+     "role": "заменил ребела /35 на каком-то ходу"
+    }
+   ],
+   "matches": [
+    {
+     "archive": "G04P04.7z",
+     "confidence": "high",
+     "evidence": "unwrapped/utf-8: 15722 байт совпадают с G04P04.7z:otchet"
+    }
+   ],
+   "utf8_paths": [
+    "reports/external/G04P04~1"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/G04P04~1",
+   "source_sha256": "25ad30d1f70305b320454bfe56b2944b4477a4d8e6caf605c1db39203f1c8b5d",
+   "encoding": "utf-8",
+   "notes": [
+    "FILES.BBS: «G04P04.RAR [04] 39, ?, Game 04, /21 Host» - 39 ходов и раса 04 совпадают с отчётом; игрок в каталоге был «?», теперь известен: Максим Попов.",
+    "Один слой mojibake: UTF-8 прочитан как CP866."
+   ],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "G9TXT.RAR",
+   "kind": "rar-archive",
+   "title": "G9: набор отчётов (RAR) - ПОВРЕЖДЁН",
+   "summary": "6 файлов G9.BR0/BR1/BR2/BRD/FAS/GM. Архив RAR 2.0 от 15.12.1999. Данные не извлекаются: заголовки повреждены, декомпрессия даёт мусор.",
+   "game": "предположительно GAME9 (не доказано)",
+   "host": "неизвестен",
+   "date": "1999-12-15 (по заголовкам файлов)",
+   "author": "неизвестен",
+   "players": [],
+   "matches": [
+    {
+     "archive": null,
+     "confidence": "low",
+     "evidence": "Прямых совпадений имён/размеров с .7z нет. Гипотеза: Game 9 - единственная база «Game 9» в каталоге это SL_998_6.7z («[06] AS, 45, 1, Game 9, Solar Host»), но доказательств связи нет."
+    }
+   ],
+   "utf8_paths": [],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/G9TXT.RAR",
+   "source_sha256": "77a8e3a123c3d0846d37e5b2130e3507c684f06bd3e8f646bb1924d5b46c55a8",
+   "encoding": null,
+   "notes": [
+    "G9.BR0/BR1/BR2 - вероятно Bird-отчёты (BR), G9.BRD - Bird, G9.FAS - Fascist, G9.GM - GM."
+   ],
+   "members": 6,
+   "damaged": true
+  },
+  {
+   "id": "GAM6TXT.RAR",
+   "kind": "rar-archive",
+   "title": "GAME6: файлы отчётов и GM-сводка (RAR)",
+   "summary": "8 файлов G6.* партии GAME6: отчёты игроков и GM-сводка с итоговыми местами.",
+   "game": "GAME6",
+   "host": "NoMore Station, yurik shestakov, 2:463/150@fidonet",
+   "date": "партия окончена 09.02.1998; файлы 15.12.1999",
+   "author": "участники партии (Bird Man Artem Postoyan, Vano Opulsky и др.)",
+   "players": [
+    {
+     "race": "Rebel",
+     "name": "Vano Opulsky",
+     "address": "2:463/246"
+    },
+    {
+     "race": "Lizard",
+     "name": "Alex Zavgorodniy",
+     "address": "2:463/246.1"
+    },
+    {
+     "race": "Robot",
+     "name": "Alex Kulik",
+     "address": "2:463/246.27"
+    },
+    {
+     "race": "Privateer",
+     "name": "Andrey Fidrya",
+     "address": "2:463/103"
+    },
+    {
+     "race": "BirdMan",
+     "name": "Artem Postoyan",
+     "address": "2:463/800"
+    },
+    {
+     "race": "Fed",
+     "name": "Dmitriy Romanov",
+     "address": "2:463/510.21"
+    },
+    {
+     "race": "Fascist",
+     "name": "Eugene Goroh",
+     "address": "2:463/510.4"
+    },
+    {
+     "race": "Cyborg",
+     "name": "Igor Komarov",
+     "address": "2:463/150.38"
+    },
+    {
+     "race": "Evil",
+     "name": "Serge Rychik",
+     "address": "2:463/150.6"
+    },
+    {
+     "race": "Crystal",
+     "name": "Vadim Bochechko",
+     "address": "2:463/150.17"
+    },
+    {
+     "race": "Colonial",
+     "name": "Artur Sirotynskiy",
+     "address": "2:463/150.17",
+     "role": "вышел из игры до 30 хода"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/GAM6TXT.RAR/G6.BRD",
+    "reports/external/GAM6TXT.RAR/G6.EVL",
+    "reports/external/GAM6TXT.RAR/G6.FAS",
+    "reports/external/GAM6TXT.RAR/G6.GM",
+    "reports/external/GAM6TXT.RAR/G6.PR1",
+    "reports/external/GAM6TXT.RAR/G6.PR3",
+    "reports/external/GAM6TXT.RAR/G6.RE1",
+    "reports/external/GAM6TXT.RAR/G6.REB"
+   ],
+   "utf8_zip": "reports/external/GAM6TXT.RAR.utf8.zip",
+   "source_path": "vpa_db_top_bases/REPORTS/GAM6TXT.RAR",
+   "source_sha256": "55472db6d2e9a48bc0a9dcf19a0ad6fb97b2bff36ab1f1e4a219280b5fc52d7f",
+   "encoding": null,
+   "notes": [
+    "Идентично GAM6TXT.zip (проверяется скриптом поэлементно).",
+    "Партия GAME6 (MI-4-100, карта R=800, 390 планет) шла на NoMore Station."
+   ],
+   "members": 8,
+   "damaged": false
+  },
+  {
+   "id": "GAM6TXT.zip",
+   "kind": "zip-archive",
+   "title": "GAME6: файлы отчётов и GM-сводка (ZIP)",
+   "summary": "Те же 8 файлов G6.*, что и в GAM6TXT.RAR, в ZIP-версии.",
+   "game": "GAME6",
+   "host": "NoMore Station, yurik shestakov, 2:463/150@fidonet",
+   "date": "партия окончена 09.02.1998; файлы 15.12.1999",
+   "author": "участники партии",
+   "players": [],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/GAM6TXT.zip/G6.BRD",
+    "reports/external/GAM6TXT.zip/G6.EVL",
+    "reports/external/GAM6TXT.zip/G6.FAS",
+    "reports/external/GAM6TXT.zip/G6.GM",
+    "reports/external/GAM6TXT.zip/G6.PR1",
+    "reports/external/GAM6TXT.zip/G6.PR3",
+    "reports/external/GAM6TXT.zip/G6.RE1",
+    "reports/external/GAM6TXT.zip/G6.REB"
+   ],
+   "utf8_zip": "reports/external/GAM6TXT.zip.utf8.zip",
+   "source_path": "vpa_db_top_bases/REPORTS/GAM6TXT.zip",
+   "source_sha256": "1f90bb4151d55ce53d9e08cbb4a4c61f938278fc0e68d649080e37cc16a6cbd7",
+   "encoding": null,
+   "notes": [
+    "Идентично GAM6TXT.RAR (проверяется скриптом поэлементно)."
+   ],
+   "members": 8,
+   "damaged": false
+  },
+  {
+   "id": "GAME2TXT.RAR",
+   "kind": "rar-archive",
+   "title": "GAME2: отчёты игроков и GM (RAR)",
+   "summary": "8 файлов отчётов партии GAME2 на VVHost: 2GM0/2GM2/2GM6, 2REPORT2/3/6/8, GAME2END (итоги хоста).",
+   "game": "GAME2",
+   "host": "VVHost (Vice Versa), Vano Opulsky, 2:463/246",
+   "date": "партия 03.08.1997 - 12.01.1998 (файлы декабрь 1999)",
+   "author": "GM Vano Opulsky и игроки",
+   "players": [
+    {
+     "race": "Player 1",
+     "name": "Alexander Badrak",
+     "address": "2:463/727"
+    },
+    {
+     "race": "Player 2",
+     "name": "Sashko Ukradyga",
+     "address": "2:463/246.19"
+    },
+    {
+     "race": "Player 3",
+     "name": "Denis Dzhura",
+     "address": "2:463/246.606"
+    },
+    {
+     "race": "Player 4",
+     "name": "Denis Popkov",
+     "address": "2:463/246.666"
+    },
+    {
+     "race": "Player 5",
+     "name": "Vitaliy Dybkaluk",
+     "address": "2:463/246.8"
+    },
+    {
+     "race": "Player 6",
+     "name": "Slava Korobko",
+     "address": "2:463/246.11"
+    },
+    {
+     "race": "Player 7",
+     "name": "Sergey Popov",
+     "address": "2:463/202.22"
+    },
+    {
+     "race": "Player 8",
+     "name": "Igor Shashkov",
+     "address": "2:463/246.33"
+    },
+    {
+     "race": "Player 9",
+     "name": "Igor Chumak",
+     "address": "2:463/246.19"
+    },
+    {
+     "race": "Player 10",
+     "name": "Artem Timofeev",
+     "address": "2:463/786"
+    },
+    {
+     "race": "Player 11",
+     "name": "Stas Gumanitsky",
+     "address": "2:463/246.13"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/GAME2TXT.RAR/GAME2/2GM0.TXT",
+    "reports/external/GAME2TXT.RAR/GAME2/2GM2.TXT",
+    "reports/external/GAME2TXT.RAR/GAME2/2GM6.TXT",
+    "reports/external/GAME2TXT.RAR/GAME2/2REPORT2.TXT",
+    "reports/external/GAME2TXT.RAR/GAME2/2REPORT3.TXT",
+    "reports/external/GAME2TXT.RAR/GAME2/2REPORT6.TXT",
+    "reports/external/GAME2TXT.RAR/GAME2/2REPORT8.TXT",
+    "reports/external/GAME2TXT.RAR/GAME2/GAME2END.TXT"
+   ],
+   "utf8_zip": "reports/external/GAME2TXT.RAR.utf8.zip",
+   "source_path": "vpa_db_top_bases/REPORTS/GAME2TXT.RAR",
+   "source_sha256": "6fd670a1060bd4bf3bc29f546880ae2727e50887002dd6d0ef69abf5ae09ddd9",
+   "encoding": null,
+   "notes": [
+    "Идентично GAME2TXT.zip (проверяется скриптом поэлементно).",
+    "Не путать с GGAME2_8.7z: там ДРУГАЯ GAME2 - «Белоносовская» (MONITOR.REF), хост Grizzly/Belonosov, победил владелец архива.",
+    "Итоги VVHost GAME2 (GAME2END.TXT): 11 участников, победитель - Cyborg (MI score 5573, 114 планет), партия MI 5/200, 51 ход."
+   ],
+   "members": 8,
+   "damaged": false
+  },
+  {
+   "id": "GAME2TXT.zip",
+   "kind": "zip-archive",
+   "title": "GAME2: отчёты игроков и GM (ZIP)",
+   "summary": "Те же 8 файлов GAME2/*.TXT, что и в GAME2TXT.RAR, в ZIP-версии.",
+   "game": "GAME2",
+   "host": "VVHost (Vice Versa), Vano Opulsky, 2:463/246",
+   "date": "партия 03.08.1997 - 12.01.1998",
+   "author": "GM Vano Opulsky и игроки",
+   "players": [],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/GAME2TXT.zip/GAME2/2GM0.TXT",
+    "reports/external/GAME2TXT.zip/GAME2/2GM2.TXT",
+    "reports/external/GAME2TXT.zip/GAME2/2GM6.TXT",
+    "reports/external/GAME2TXT.zip/GAME2/2REPORT2.TXT",
+    "reports/external/GAME2TXT.zip/GAME2/2REPORT3.TXT",
+    "reports/external/GAME2TXT.zip/GAME2/2REPORT6.TXT",
+    "reports/external/GAME2TXT.zip/GAME2/2REPORT8.TXT",
+    "reports/external/GAME2TXT.zip/GAME2/GAME2END.TXT"
+   ],
+   "utf8_zip": "reports/external/GAME2TXT.zip.utf8.zip",
+   "source_path": "vpa_db_top_bases/REPORTS/GAME2TXT.zip",
+   "source_sha256": "a62c2df6000a11995c50d00b46624c06b820cec96150693a4897ab228fb702a3",
+   "encoding": null,
+   "notes": [
+    "Идентично GAME2TXT.RAR (проверяется скриптом поэлементно)."
+   ],
+   "members": 8,
+   "damaged": false
+  },
+  {
+   "id": "HHH11.RAR",
+   "kind": "rar-archive",
+   "title": "HHH97B: отчёты High Hill Host (RAR) - ПОВРЕЖДЁН",
+   "summary": "5 файлов HHH97B-1/4/5/6/A.TXT. Архив RAR 2.0 от 03.07.1998. Данные не извлекаются: заголовки повреждены, декомпрессия даёт мусор.",
+   "game": "HHH97B (High Hill Host, партия 1997-1998)",
+   "host": "High Hill Host (HHH), Александр Сесса, 2:464/72",
+   "date": "1998-07-03 (по заголовкам файлов)",
+   "author": "неизвестен (отчёты хоста HHH)",
+   "players": [],
+   "matches": [
+    {
+     "archive": "HHH97B_A.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-1.TXT совпадает; размер 3899 против 5857"
+    },
+    {
+     "archive": "hhh97b-a.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-1.TXT совпадает; размер 3899 против 5857"
+    },
+    {
+     "archive": "HHH97B_A.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-4.TXT совпадает; размер 15162 против 25081"
+    },
+    {
+     "archive": "hhh97b-a.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-4.TXT совпадает; размер 15162 против 25081"
+    },
+    {
+     "archive": "HHH97B_A.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-5.TXT совпадает; размер 3120 против 7461"
+    },
+    {
+     "archive": "hhh97b-a.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-5.TXT совпадает; размер 3120 против 7461"
+    },
+    {
+     "archive": "HHH97B_A.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-6.TXT совпадает; размер 3522 против 5892"
+    },
+    {
+     "archive": "hhh97b-a.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-6.TXT совпадает; размер 3522 против 5892"
+    },
+    {
+     "archive": "HHH97B_A.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-A.TXT совпадает; размер 26993 против 45265"
+    },
+    {
+     "archive": "hhh97b-a.7z",
+     "confidence": "low",
+     "evidence": "имя HHH97B-A.TXT совпадает; размер 26993 против 45265"
+    },
+    {
+     "archive": "HHH97B_A.7z",
+     "confidence": "medium",
+     "evidence": "Те же имена HHH97B-1/4/5/6/A.TXT лежат в HHH97B_A.7z и hhh97b-a.7z, но это более ранняя версия (22.06.1998, размеры больше), а не те же байты."
+    }
+   ],
+   "utf8_paths": [],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/HHH11.RAR",
+   "source_sha256": "34f64dac172c691c6d4c94363edbe197f633258f8dfd69f97b20768488354667",
+   "encoding": null,
+   "notes": [
+    "10 «совпадений имён» - это один и тот же набор отчётов в двух копиях архива (HHH97B_A.7z и hhh97b-a.7z), а не разные базы."
+   ],
+   "members": 5,
+   "damaged": true
+  },
+  {
+   "id": "HHHDMB.RAR",
+   "kind": "rar-archive",
+   "title": "DMB: отчёты All Stars (RAR) - ПОВРЕЖДЁН",
+   "summary": "Файлы DMB-1 и DMB-1.2. Архив RAR 2.0 от 08-13.01.2000. Данные не извлекаются: заголовки повреждены, декомпрессия даёт мусор.",
+   "game": "DMB (All Stars, Superbases DMB1/DMB2)",
+   "host": "неизвестен (по FILES.BBS: DMB 1 = All Stars'97; DMB 2 = High Hill Host)",
+   "date": "2000-01-08 ... 2000-01-13 (по заголовкам файлов)",
+   "author": "неизвестен",
+   "players": [],
+   "matches": [
+    {
+     "archive": "DMB98_2.7z (и DMB98_4/7/X)",
+     "confidence": "low",
+     "evidence": "В DMB98_* лежат однотипные отчёты серии DMB (DMB2.TXT и др., внутри тоже mojibake). DMB-1 по FILES.BBS - это «DMB 1 -=All Stars'97=-», т.е. может относиться к ALL97_R2.7z, но прямых совпадений нет."
+    }
+   ],
+   "utf8_paths": [],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/HHHDMB.RAR",
+   "source_sha256": "1fa8211eb985fafebaea0542c36389bcce6794a84495183c5d6222caa50ab3e5",
+   "encoding": null,
+   "notes": [],
+   "members": 2,
+   "damaged": true
+  },
+  {
+   "id": "VVHOST~1.OTC",
+   "kind": "text",
+   "title": "VVHost GameA: отчёт Cyborg (9)",
+   "summary": "Сообщение эха VGA.PLANETS: отчёт киборга по партии VVHost Game A.",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+   "date": "2000-04-17 09:44",
+   "author": "A. Chernov (A.Chernov@VAZ.ru), 2:5020/400",
+   "players": [
+    {
+     "race": "Cyborg",
+     "name": "A. Chernov",
+     "address": "2:5020/400",
+     "role": "автор сообщения"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/VVHOST~1.OTC"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/VVHOST~1.OTC",
+   "source_sha256": "0d809e26fa2f147373a336fd6cc04d251626614c5dc74ae4f29768d386239c7d",
+   "encoding": "utf-8",
+   "notes": [
+    "В теме указано «Cyborg(9)»; упоминается также Lizard."
+   ],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "VVHOST~2.OTC",
+   "kind": "text",
+   "title": "VVHost GameA: отчёт Бирдмена",
+   "summary": "Сообщение эха VGA.PLANETS: отчёт Bird Man по партии VVHost Game A.",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+   "date": "2000-04-03 13:31",
+   "author": "Ander Romanov, 2:463/246.21",
+   "players": [
+    {
+     "race": "Bird Man",
+     "name": "Ander Romanov",
+     "address": "2:463/246.21",
+     "role": "автор сообщения"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/VVHOST~2.OTC"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/VVHOST~2.OTC",
+   "source_sha256": "99c54dba23668fa0cfaad964fb8f107c3877adc8fcf75c2403838f25360d55d4",
+   "encoding": "utf-8",
+   "notes": [],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "VVHOST~3.OTC",
+   "kind": "text",
+   "title": "VVHost GameA: отчёт Cyborg (1) - большой тред",
+   "summary": "Самое большое сообщение (166 КБ): развёрнутый отчёт киборга по VVHost Game A с цитатами переписки Cyborg и Robot.",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+   "date": "2000-03-27 12:40",
+   "author": "A. Chernov (A.Chernov@VAZ.ru), 2:5020/400",
+   "players": [
+    {
+     "race": "Cyborg",
+     "name": "A. Chernov",
+     "address": "2:5020/400",
+     "role": "автор сообщения"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/VVHOST~3.OTC"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/VVHOST~3.OTC",
+   "source_sha256": "8e0043ffef7ea6eefaef311261303489642276db58ddb41ba682daab9933f358",
+   "encoding": "utf-8",
+   "notes": [
+    "Упоминаются почти все расы партии: Cyborg, Empire, Fascist, Rebel, Privateer, Lizard, Crystalline, Colonial, Bird Man, Robotic, Federation."
+   ],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "VVHOST~4.OTC",
+   "kind": "text",
+   "title": "VVHost GameA: «здесь я молчать не буду - Крис»",
+   "summary": "Сообщение эха VGA.PLANETS: эмоциональный отчёт кристаллического (Крис).",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+   "date": "2000-03-14 13:28",
+   "author": "Vladimir Zakharov, 2:5024/73.32",
+   "players": [
+    {
+     "race": "Crystalline",
+     "name": "Vladimir Zakharov («Крис»)",
+     "address": "2:5024/73.32",
+     "role": "автор сообщения"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/VVHOST~4.OTC"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/VVHOST~4.OTC",
+   "source_sha256": "9ef59639dd8a3874aafee3f64ed3a293869ff1fff76530f68563afde78701d57",
+   "encoding": "utf-8",
+   "notes": [
+    "В BORG тот же игрок указан как Crystalline 2:5024/12.18."
+   ],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "VVHOST~5.OTC",
+   "kind": "text",
+   "title": "VVHost GameA: отчёт Эвила",
+   "summary": "Сообщение Vano Opulsky с отчётом игрока Evil (раса Evil Empire).",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+   "date": "2000-03-12 14:06",
+   "author": "Vano Opulsky, 2:463/246",
+   "players": [
+    {
+     "race": "Evil Empire",
+     "name": "Vano Opulsky",
+     "address": "2:463/246",
+     "role": "переслал отчёт"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/VVHOST~5.OTC"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/VVHOST~5.OTC",
+   "source_sha256": "6e69ae567a58184f459cdbba78f7a514e3858a7c3e2a7863056c1f0349b8529a",
+   "encoding": "utf-8",
+   "notes": [
+    "В теме «отчет Эвила»; в списке упомянуты Robotic, Rebel, Privateer, Lizard, Fed, Fascist."
+   ],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "VVHOST~6.OTC",
+   "kind": "text",
+   "title": "VVH GameA: отчёт Колоний",
+   "summary": "Сообщение эха VGA.PLANETS: отчёт Colonial по партии VVHost Game A.",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+   "date": "2000-03-12 19:23",
+   "author": "Slava Sheveljuk, 2:463/246.50",
+   "players": [
+    {
+     "race": "Colonial",
+     "name": "Slava Sheveljuk",
+     "address": "2:463/246.50",
+     "role": "автор сообщения"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/VVHOST~6.OTC"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/VVHOST~6.OTC",
+   "source_sha256": "40146562a55099445c93607adeed1ec1d25004e37b892e9036c975624c031f0c",
+   "encoding": "utf-8",
+   "notes": [
+    "В BORG Colonial - Evgeniy Mityaev 2:5020/1057.22 (возможно, замена)."
+   ],
+   "members": 0,
+   "damaged": false
+  },
+  {
+   "id": "VVHOST~7.OTC",
+   "kind": "text",
+   "title": "VVHost: GAMEA is over",
+   "summary": "Сообщение о завершении партии VVHost Game A (с цитатой письма от 09.02.2000).",
+   "game": "VVHost Game A",
+   "host": "Vice Versa Host (VVH), Vano Opulsky, 2:463/246; эхо VGA.PLANETS 2:5002/60.16",
+   "date": "2000-03-12 13:27 (цитируемое письмо - 2000-02-09 22:36)",
+   "author": "Vano Opulsky, 2:463/246",
+   "players": [
+    {
+     "race": "GameMaster",
+     "name": "Vano Opulsky",
+     "address": "2:463/246",
+     "role": "хост, автор"
+    }
+   ],
+   "matches": [],
+   "utf8_paths": [
+    "reports/external/VVHOST~7.OTC"
+   ],
+   "utf8_zip": null,
+   "source_path": "vpa_db_top_bases/REPORTS/VVHOST~7.OTC",
+   "source_sha256": "7e4cd4c3d0f294c15426e4125a1014f5edfa5f13e6677b2dda516eca4842c664",
+   "encoding": "utf-8",
+   "notes": [
+    "Ключевое доказательство даты окончания Game A - 09.02.2000."
+   ],
+   "members": 0,
+   "damaged": false
+  }
+ ]
+}
