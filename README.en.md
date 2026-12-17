@@ -28,6 +28,8 @@ utilities appeared already in 1.0. Version history is in
 
 ![REPORTS tab and FAMEHALL game lookup](docs/screenshots/reports-famehall.png)
 
+![Player report by John Matvievsky (DMB2) opened directly from the `.7z` archive](docs/screenshots/game_report.png)
+
 ### VPA clients
 
 ![Native VPA-Linux 3.67.7 — an opened base](docs/screenshots/vpa_linux.png)

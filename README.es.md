@@ -28,6 +28,8 @@ la ampliación de la biblioteca mediante `INCOME_DB` y las herramientas de
 
 ![Pestaña REPORTS y búsqueda de partidas en FAMEHALL](docs/screenshots/reports-famehall.png)
 
+![Informe del jugador John Matvievsky (DMB2) abierto directamente desde el archivo `.7z`](docs/screenshots/game_report.png)
+
 ### Clientes VPA
 
 ![VPA-Linux 3.67.7 nativo — una base abierta](docs/screenshots/vpa_linux.png)

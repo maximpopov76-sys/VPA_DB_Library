@@ -26,6 +26,8 @@ R-LIST**, **30 персональных отчётов игроков**, **16 в
 
 ![Отчёты REPORTS и поиск партии в FAMEHALL](docs/screenshots/reports-famehall.png)
 
+![Просмотр отчёта игрока John Matvievsky (DMB2) прямо из архива `.7z`](docs/screenshots/game_report.png)
+
 ### Клиенты VPA
 
 ![Нативный VPA-Linux 3.67.7 — открытая база](docs/screenshots/vpa_linux.png)
