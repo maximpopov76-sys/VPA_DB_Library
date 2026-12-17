@@ -18,6 +18,22 @@ la ampliación de la biblioteca mediante `INCOME_DB` y las herramientas de
 `tools/` ya llegaron en la 1.0. El historial de versiones está en
 [`CHANGELOG.md`](CHANGELOG.md).
 
+## Capturas de pantalla
+
+### Catálogo web
+
+![Catálogo de bases — interfaz en ruso](docs/screenshots/catalog-ru.png)
+
+![Catálogo de bases — interfaz en español](docs/screenshots/catalog-es.png)
+
+![Pestaña REPORTS y búsqueda de partidas en FAMEHALL](docs/screenshots/reports-famehall.png)
+
+### Clientes VPA
+
+![VPA-Linux 3.67.7 nativo — una base abierta](docs/screenshots/vpa_linux.png)
+
+![Java VPA DB Viewer — visualización de la base DMB2](docs/screenshots/java_vpa_db_viewer.png)
+
 ## Dedicatoria y agradecimientos
 
 Este archivo es mi humilde contribución **a todos los monstruos, gigantes y

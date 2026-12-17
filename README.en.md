@@ -18,6 +18,22 @@ Version **1.1** translates the catalog interface into three languages
 utilities appeared already in 1.0. Version history is in
 [`CHANGELOG.md`](CHANGELOG.md).
 
+## Screenshots
+
+### Web catalog
+
+![Base catalog — Russian interface](docs/screenshots/catalog-ru.png)
+
+![Base catalog — Spanish interface](docs/screenshots/catalog-es.png)
+
+![REPORTS tab and FAMEHALL game lookup](docs/screenshots/reports-famehall.png)
+
+### VPA clients
+
+![Native VPA-Linux 3.67.7 — an opened base](docs/screenshots/vpa_linux.png)
+
+![Java VPA DB Viewer — viewing the DMB2 base](docs/screenshots/java_vpa_db_viewer.png)
+
 ## Dedication and acknowledgements
 
 This archive is my humble contribution **to all the monsters, giants and

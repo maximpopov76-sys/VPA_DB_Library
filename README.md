@@ -16,6 +16,22 @@ R-LIST**, **30 персональных отчётов игроков**, **16 в
 пополнение библиотеки через `INCOME_DB` и инструменты `tools/` появились уже
 в 1.0. История версий — в [`CHANGELOG.md`](CHANGELOG.md).
 
+## Скриншоты
+
+### Веб-каталог
+
+![Каталог баз — русский интерфейс](docs/screenshots/catalog-ru.png)
+
+![Каталог баз — испанский интерфейс](docs/screenshots/catalog-es.png)
+
+![Отчёты REPORTS и поиск партии в FAMEHALL](docs/screenshots/reports-famehall.png)
+
+### Клиенты VPA
+
+![Нативный VPA-Linux 3.67.7 — открытая база](docs/screenshots/vpa_linux.png)
+
+![Java VPA DB Viewer — просмотр базы DMB2](docs/screenshots/java_vpa_db_viewer.png)
+
 ## Посвящение и благодарности
 
 Этот архив — мой скромный contribution **всем монстрам, гигантам и атлантам,
